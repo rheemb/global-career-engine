@@ -1,0 +1,56 @@
+{
+  "$id": "urn:gce-next:v1:BrowserEnvelope",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action_policy": {
+      "enum": [
+        "observe",
+        "prepare",
+        "explicitly_authorized_submit"
+      ],
+      "title": "Action Policy",
+      "type": "string"
+    },
+    "method": {
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "observation_id": {
+      "minLength": 1,
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "gce-next/v1",
+      "default": "gce-next/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_generation": {
+      "minimum": 1,
+      "title": "Session Generation",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "request_id",
+    "session_generation",
+    "observation_id",
+    "action_policy",
+    "method"
+  ],
+  "title": "BrowserEnvelope",
+  "type": "object"
+}

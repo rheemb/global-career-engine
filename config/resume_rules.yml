@@ -1,0 +1,151 @@
+# Resume generation rules — fully configurable, role/domain agnostic.
+
+# External project paths.
+mini_google_root: ""
+
+# Sponsorship flag — set to true if you require visa sponsorship.
+# When true, JDs stating "no sponsorship" will be flagged with warnings.
+sponsorship_required: true
+
+# Sponsorship detection patterns for JD scanning.
+sponsorship:
+  no_sponsor_patterns:
+    - "not eligible for .{0,20}(work visa|sponsor)"
+    - "not (available|eligible|provide|offer) .{0,20}sponsor"
+    - "(does not|doesn.t|cannot|won.t|will not) .{0,20}sponsor"
+    - "no (visa|h-?1b|h1b|immigration) .{0,10}sponsor"
+    - "sponsorship.{0,5}(is not|not) (available|offered|provided)"
+    - "unable to .{0,10}sponsor"
+  sponsor_ok_patterns:
+    - "(will|may|can) .{0,10}sponsor"
+    - "sponsorship (available|provided|offered)"
+    - "(h-?1b|h1b|visa) .{0,10}(transfer|sponsor)"
+    - "open to sponsoring"
+  outreach_message: "I understand the role mentions sponsorship considerations — I may not be needing sponsorship and would be happy to explain my specific situation on a discovery call if we move forward."
+
+# Technical/industry keywords used for JD → resume skill matching.
+# Keywords from the JD are filtered to only keep those in this list.
+# Add your industry's terms here.
+tech_keywords:
+  - python, sql, spark, aws, azure, gcp, kafka, airflow
+  - databricks, snowflake, hadoop, hive, dbt, docker, kubernetes
+  - langchain, openai, pytorch, tensorflow, scikit, xgboost
+  - tableau, power bi, git, jenkins, ci/cd, rest, api
+  - delta lake, etl, elt, rag, llm, embedding, tokenization
+  - pyspark, pandas, numpy, scala, java, terraform
+  - bigquery, dataflow, pub/sub, composer, glue, lambda, emr
+  - redshift, athena, kinesis, s3, nosql, postgres, mongodb
+  - mysql, collibra, bigid, gdpr, ccpa, hipaa, governance
+  - compliance, risk, fraud, regulatory, audit, finance
+
+# JD keyword extraction stop words.
+stop_words:
+  - the, a, an, and, or, in, on, at, to, for, of, with, is, are
+  - was, will, you, your, our, their, its, this, that, from, by, as
+  - all, each, every, more, most, other, some, only, use, used, using
+  - make, made, like, work, need, one, two, see, way, new, now, get, got
+  - also, able, across, role, team, teams, help, build, years, experience
+  - skills, including, strong
+
+# Skill name capitalization for summary display.
+skill_caps:
+  python: Python
+  sql: SQL
+  spark: Spark
+  aws: AWS
+  azure: Azure
+  gcp: GCP
+  langchain: LangChain
+  rag: RAG
+  llm: LLM
+  ml: ML
+  ai: AI
+  databricks: Databricks
+  snowflake: Snowflake
+  kafka: Kafka
+  airflow: Airflow
+  docker: Docker
+  kubernetes: Kubernetes
+  hadoop: Hadoop
+  hive: Hive
+  pyspark: PySpark
+  pandas: Pandas
+  numpy: NumPy
+  scala: Scala
+  java: Java
+  tableau: Tableau
+  dbt: dbt
+  git: Git
+  jenkins: Jenkins
+  terraform: Terraform
+  bigquery: BigQuery
+  redshift: Redshift
+  athena: Athena
+  emr: EMR
+  glue: Glue
+  lambda: Lambda
+  s3: S3
+  nosql: NoSQL
+  postgresql: PostgreSQL
+  mysql: MySQL
+  mongodb: MongoDB
+  etl: ETL
+  elt: ELT
+  ci/cd: CI/CD
+  openai: OpenAI
+  huggingface: HuggingFace
+  pytorch: PyTorch
+  tensorflow: TensorFlow
+
+# Role → domain descriptions for summary closing sentence.
+role_domains:
+  patterns:
+    - pattern: "data engineer|etl|data pipeline|data infrastructure|data platform"
+      domain: "data engineering"
+    - pattern: "data analyst|bi analyst|analytics|business intelligence|reporting"
+      domain: "data analytics and BI"
+    - pattern: "ai|ml|machine learning|artificial intelligence"
+      domain: "AI and machine learning"
+    - pattern: "software|developer|backend|frontend|full.stack|web"
+      domain: "software engineering"
+    - pattern: "architect|staff|principal|lead|head of|director|vp"
+      domain: "technical leadership"
+    - pattern: "cloud|platform|devops|infra|sre"
+      domain: "cloud and infrastructure engineering"
+    - pattern: "product manager|product owner|product lead"
+      domain: "product management"
+  default: "data and technology"
+
+# Resume header title shown below your name.
+# This is positioning, not a copy of the JD title.
+resume_title:
+  default: "Senior Software Engineer | Data Engineer"
+  patterns:
+    - pattern: "analytics|business intelligence|\\bbi\\b|reporting"
+      title: "Senior Data Engineer"
+    - pattern: "ai|ml|machine learning|artificial intelligence"
+      title: "Senior Software Engineer | AI/Data Engineer"
+    - pattern: "data|etl|pipeline|warehouse|analytics engineer"
+      title: "Senior Software Engineer | Data Engineer"
+    - pattern: "software|developer|backend|platform"
+      title: "Senior Software Engineer"
+    - pattern: "product manager|product owner|program manager|business analyst"
+      title: "Technology Business Analyst | Data Engineer"
+    - pattern: "fraud|risk|compliance|governance|privacy"
+      title: "Data Engineer | Risk & Compliance Analytics"
+
+# Summary generation parameters.
+summary:
+  max_chars: 600
+  overflow_limit: 620
+  s3_max_chars: 280
+  s2_has_skills: "Proficient in {skills}."
+  s2_no_skills: "Skilled in {skills}."
+  s2_fallback: "Skilled in data engineering, cloud platforms, and modern data stack technologies."
+  s4_template: "Seeking to leverage expertise in {skills} to contribute to high-impact {domain} roles."
+
+# Bullet limits per job position (0 = most recent, 1 = second, etc.)
+bullet_limits:
+  - 5
+  - 3
+  - 2

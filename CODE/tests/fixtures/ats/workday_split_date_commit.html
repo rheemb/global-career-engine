@@ -1,0 +1,12 @@
+<!doctype html><html><head><title>Workday split date commit</title></head><body><main><h1>Application Questions</h1>
+<fieldset><legend>Earliest start date*</legend>
+<label>Month<input id="start-dateSectionMonth-input" data-automation-id="dateSectionMonth-input" value="01" aria-label="Month"></label>
+<label>Day<input id="start-dateSectionDay-input" data-automation-id="dateSectionDay-input" value="01" aria-label="Day"></label>
+<label>Year<input id="start-dateSectionYear-input" data-automation-id="dateSectionYear-input" value="2026" aria-label="Year"></label>
+</fieldset><button type="button">Save and Continue</button></main><script>
+for(const input of document.querySelectorAll('input')){
+ let committed=input.value;
+ input.addEventListener('keyup',e=>{if(e.key.length===1) committed=input.value;});
+ input.addEventListener('blur',()=>{input.value=committed;});
+}
+</script></body></html>

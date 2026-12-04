@@ -1,0 +1,37 @@
+# Autonomous 08:00 Mini-Google watcher configuration (Phase 14).
+#
+# The watcher is DISABLED by default. Enable it only after every field below is
+# set explicitly: the IANA timezone, the export path, and the target template
+# region. Nothing is inferred from the machine locale. This file configures the
+# deterministic scheduled intake only; it never registers an OS scheduled task
+# and never enables live external execution.
+version: 1
+
+watcher:
+  enabled: false
+  # 24-hour local time in the timezone below. 08:00 is the target schedule.
+  schedule: "08:00"
+  # Explicit IANA timezone (e.g. America/New_York, Europe/Dublin). Required.
+  timezone: ""
+  # Stable source identity used for the cursor/lease row.
+  source: "mini_google"
+  # Path to the Mini-Google export (.json/.csv/.xlsx). Required when enabled.
+  source_path: ""
+  # Minimum relevance score kept by the deterministic filter.
+  min_score: 0.1
+  # Single-poller lease so concurrent ticks cannot import twice.
+  lease_seconds: 900
+  # Catch up a missed 08:00 run on the next start (idempotent).
+  catch_up: true
+  # With catch_up=false, only run within this many minutes after 08:00.
+  grace_minutes: 60
+  # Resume template region persisted for starts from this watcher.
+  target_country: "US"
+  # 0 = unlimited rows per tick.
+  max_rows: 0
+
+worker:
+  # Commands drained per worker pass (the watcher only enqueues).
+  batch_limit: 50
+  # Live external execution stays disabled until separately authorized.
+  live_application_submit: false

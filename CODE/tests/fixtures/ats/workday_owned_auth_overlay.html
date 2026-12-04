@@ -1,0 +1,19 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday owned authentication</title></head><body>
+<button hidden>Sign in with Google</button>
+<main><h1 id="heading">Sign In</h1><form onsubmit="event.preventDefault();document.getElementById('audit').textContent='Native authentication action completed';document.getElementById('heading').textContent='My Information';">
+<label>Email address<input data-automation-id="email" type="email"></label>
+<label>Password<input data-automation-id="password" type="password"></label>
+<div id="confirmation"></div><div style="position:relative;width:240px;height:48px">
+<button id="native" type="submit" data-automation-id="signInSubmitButton" style="width:240px;height:48px">Sign In</button>
+<div id="cover" role="button" data-automation-id="click_filter" aria-label="Submit" style="position:absolute;inset:0;z-index:2;background:transparent" onclick="document.getElementById('audit').textContent='Wrong pointer target clicked'">Submit</div>
+</div></form><p id="audit">No action</p></main><script>
+const mode=new URLSearchParams(location.search).get('mode');
+if(mode==='create'){
+ document.getElementById('heading').textContent='Create Account';
+ document.getElementById('native').textContent='Create Account';
+ document.getElementById('native').setAttribute('data-automation-id','createAccountSubmitButton');
+ document.getElementById('confirmation').innerHTML='<label>Confirm password<input type="password" data-automation-id="verifyPassword"></label>';
+}
+if(mode==='unknown') document.getElementById('cover').setAttribute('data-automation-id','unrelated_dialog');
+if(mode==='mixed') document.getElementById('confirmation').innerHTML='<label>Job title<input name="jobTitle" value="Engineer"></label>';
+</script></body></html>

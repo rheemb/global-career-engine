@@ -1,0 +1,26 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday source catalog</title><style>.catalog,#popup{height:160px;width:300px;overflow:auto;position:relative}.row{position:absolute;height:32px;left:0;right:0}.space{height:416px}</style></head><body><h1>My Information</h1><div data-automation-id="multiSelectContainer"><label for="source--source">How Did You Hear About Us?*</label><input id="source--source" placeholder="Search"><div data-automation-id="selectedItemList" id="selected"></div><div role="listbox" id="popup" hidden><div class="space"></div><div id="items"></div></div></div><output id="chosen"></output><script>
+const labels=['Agency','College','Email Campaign','Event','Former Employee','Internal','Job Board','Other','Our Website','print','Recruiter','Referral','LinkedIn'];const popup=document.getElementById('popup'),items=document.getElementById('items'),input=document.getElementById('source--source');
+if(location.search.includes('idless')){popup.removeAttribute('id');popup.className='catalog';}
+if(location.search.includes('portal')){document.body.append(popup);popup.setAttribute('aria-label',location.search.includes('sticky')?'Options Expanded':'How Did You Hear About Us? Options');popup.hidden=!location.search.includes('sticky');}
+if(location.search.includes('neighbor')){const n=document.createElement('div');n.setAttribute('role','listbox');n.innerHTML='<div data-automation-id=promptOption>United States (+1)</div>';document.body.append(n);}
+if(location.search.includes('querycloses'))input.addEventListener('input',()=>{popup.hidden=true;});
+function render(){let start=Math.min(3,Math.floor(popup.scrollTop/32));items.innerHTML='';labels.slice(start,start+10).forEach((label,j)=>{let row=document.createElement('div');row.className='row';row.style.top=(start+j)*32+'px';if(!location.search.includes('norole'))row.setAttribute('role','option');row.setAttribute('data-automation-id','menuItem');row.setAttribute('aria-setsize','13');row.innerHTML='<div data-automation-id="promptLeafNode"><div data-automation-id="promptOption" data-automation-label="'+label+'">'+label+'</div></div>';if(location.search.includes('decorated'))row.querySelector('[data-automation-id=promptOption]').innerHTML+='<span> Press Enter to select</span>';if(location.search.includes('pointerleaf'))row.querySelector('[data-automation-id=promptOption]').style.pointerEvents='none';row.onclick=()=>{document.getElementById('selected').innerHTML='<span data-automation-id="selectedItem">'+label+'</span>';document.getElementById('chosen').textContent=label;input.value='';popup.hidden=true;};items.append(row);});}
+input.onfocus=input.onclick=()=>{popup.hidden=false;render();};popup.onscroll=render;input.onkeydown=e=>{if(e.key==='Escape'&&!location.search.includes('sticky')){popup.hidden=true;}if(e.key==='Enter')e.preventDefault();};
+if(location.search.includes('delayedhit')){
+  let armed=false,shield=null;
+  const originalRender=render;
+  render=function(){originalRender();for(const leaf of items.querySelectorAll('[data-automation-id="promptLeafNode"]')){
+    if(leaf.textContent!=='LinkedIn')continue;
+    const rectangle=leaf.getBoundingClientRect.bind(leaf);
+    leaf.getBoundingClientRect=()=>{const r=rectangle(),p=popup.getBoundingClientRect();
+      if(!armed&&r.top>=p.top&&r.bottom<=p.bottom){armed=true;shield=document.createElement('div');
+        Object.assign(shield.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:'9999',background:'white'});
+        document.body.appendChild(shield);if(!location.search.includes('permanent'))setTimeout(()=>shield.remove(),250);}
+      return r;};
+    const row=leaf.parentElement,choose=row.onclick;
+    row.onclick=()=>{if(shield?.isConnected){document.getElementById('chosen').textContent='COVERED CLICK TRAP';return;}choose();};
+  }};
+  popup.onscroll=()=>render();
+  input.onfocus=input.onclick=()=>{popup.hidden=false;render();};
+}
+</script></body></html>

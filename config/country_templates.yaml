@@ -1,0 +1,31 @@
+﻿# Explicit US/EU resume template regions (Phase 10).
+#
+# There is NO automatic fallback: selecting an unmapped region is an error, not
+# a silent copy of the US template. Each region binds a locale, layout/page
+# constraints and an allowlisted set of resume sections. The template file is
+# layout only; it never invents country-specific biography facts.
+version: 1
+
+templates:
+  US:
+    locale: en-US
+    template_version: cv-us/v2
+    template_ref: config/templates/cv-template.html
+    page_size: Letter
+    margins: "0.45in 0.6in"
+    allowed_sections: [Summary, Education, Experience, Projects, Skills]
+    layout:
+      page_size: Letter
+      margins: "0.45in 0.6in"
+      date_style: "MMM YYYY"
+  EU:
+    locale: en-GB
+    template_version: cv-eu/v2
+    template_ref: config/templates/cv-template-eu.html
+    page_size: A4
+    margins: "0.5in 0.6in"
+    allowed_sections: [Summary, Education, Experience, Projects, Skills]
+    layout:
+      page_size: A4
+      margins: "0.5in 0.6in"
+      date_style: "DD/MM/YYYY"

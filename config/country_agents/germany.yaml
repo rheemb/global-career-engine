@@ -1,0 +1,27 @@
+# Country agent: Germany (doc 09 §9.1). Blue Card vocabulary; photo convention:
+# template is layout-only, the agent supplies policy — never fabricate, never
+# place a photo (there is no photo source in the pipeline).
+version: 1
+country: DE
+display: Germany
+resume:
+  region: EU
+  language: en
+  conventions:
+    photo: never
+    dob: never
+    marital_status: never
+    languages_section: optional
+  ats_notes: "English CVs widely accepted for tech; Blue Card eligibility comes from the owner, never invented"
+jd_analysis:
+  english_ok: false
+  immigration_signals:
+    - "EU Blue Card"
+    - "Blue Card"
+    - "visa sponsorship"
+    - "relocation support"
+application_answers:
+  current_work_authorization: "Requires sponsorship — EU Blue Card"
+  relocation: "Willing to relocate"
+portal_notes:
+  - "Fragebogen-style demographic fields stay Needs Input only"

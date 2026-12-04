@@ -1,0 +1,20 @@
+/* Design tokens — W7 (G17): single source, ported verbatim from
+   docs/ui-mockups/mockup-1-command-list.html :root (doc 05 §5.1).
+   Status hues: amber = attention, green = applied/complete, blue = in-progress;
+   every extended status maps onto these three hues (badge classes below). */
+:root {
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --wash: #f8f9fa;
+  --green: #26704d;
+  --amber: #946411;
+  --blue: #3168ab;
+  --primary: #263c34;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: 4px;
+  --rail-w: 62px;
+  --topbar-h: 61px;
+  --focus: #719889;
+}
+

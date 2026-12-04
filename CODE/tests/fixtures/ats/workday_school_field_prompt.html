@@ -1,0 +1,12 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday school and subject commitment</title></head><body>
+<main><h1>My Experience</h1><h2>Education</h2>
+<div data-automation-id="multiSelectContainer"><label for="education-6--school">School or University*</label><input id="education-6--school" required><div data-automation-id="selectedItemList" id="school-pill"><span data-automation-id="selectedItem">University of Connecticut</span></div></div>
+<button id="education-6--degree" type="button">Master's Degree</button>
+<div data-automation-id="multiSelectContainer"><label for="education-6--fieldOfStudy">Field of Study*</label><input id="education-6--fieldOfStudy" required><div data-automation-id="selectedItemList"><span data-automation-id="selectedItem">Business Data Analytics</span></div></div>
+<div role="listbox" aria-label="Options Expanded" id="popup" hidden></div>
+</main><script>
+const input=document.getElementById('education-6--school'),popup=document.getElementById('popup'),chosen=document.getElementById('school-pill');
+if(new URLSearchParams(location.search).has('uncommitted')){chosen.replaceChildren();input.value='University of Connecticut';}
+function render(){popup.hidden=false;popup.innerHTML='<div data-automation-id="menuItem" aria-setsize="1"><div data-automation-id="promptLeafNode"><div data-automation-id="promptOption" data-automation-label="University of Connecticut">University of Connecticut</div></div></div>';popup.firstChild.onclick=()=>{chosen.innerHTML='<span data-automation-id="selectedItem">University of Connecticut</span>';input.value='';popup.hidden=true;};}
+input.onclick=render;input.onkeyup=render;input.onblur=()=>{input.value='';popup.hidden=true;};
+</script></body></html>

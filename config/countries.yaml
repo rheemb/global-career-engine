@@ -1,0 +1,141 @@
+countries:
+  canada:
+    display_name: Canada
+    english_priority: true
+    jobspy_location: Canada
+    indeed_country: Canada
+    official_sources:
+      - canada_jobbank
+    immigration_terms:
+      - LMIA
+      - Global Talent Stream
+      - temporary foreign worker
+      - foreign workers
+      - work permit
+
+  ireland:
+    display_name: Ireland
+    english_priority: true
+    jobspy_location: Ireland
+    indeed_country: Ireland
+    official_sources:
+      - ireland_jobsireland
+    immigration_terms:
+      - Critical Skills Employment Permit
+      - employment permit
+      - visa sponsorship
+      - relocation support
+      - work permit
+
+  netherlands:
+    display_name: Netherlands
+    english_priority: false
+    jobspy_location: Netherlands
+    indeed_country: Netherlands
+    official_sources:
+      - netherlands_ind
+    immigration_terms:
+      - IND recognised sponsor
+      - highly skilled migrant
+      - visa sponsorship
+      - relocation support
+
+  germany:
+    display_name: Germany
+    english_priority: false
+    jobspy_location: Germany
+    indeed_country: Germany
+    official_sources:
+      - germany_make_it_in_germany
+      - germany_bundesagentur
+    immigration_terms:
+      - EU Blue Card
+      - Blue Card
+      - relocation support
+      - work permit
+
+  australia:
+    display_name: Australia
+    english_priority: true
+    jobspy_location: Australia
+    indeed_country: Australia
+    official_sources:
+      - australia_workforce
+    immigration_terms:
+      - 482 visa
+      - TSS visa
+      - accredited sponsor
+      - relocation support
+
+  belgium:
+    display_name: Belgium
+    english_priority: false
+    jobspy_location: Belgium
+    indeed_country: Belgium
+    official_sources:
+      - belgium_vdab
+      - belgium_actiris
+      - belgium_forem
+    immigration_terms:
+      - single permit
+      - work permit
+      - relocation support
+
+  france:
+    display_name: France
+    english_priority: false
+    jobspy_location: France
+    indeed_country: France
+    official_sources:
+      - france_france_travail
+    immigration_terms:
+      - passeport talent
+      - talent passport
+      - visa sponsorship
+      - work permit
+      - relocation support
+
+  denmark:
+    display_name: Denmark
+    english_priority: false
+    jobspy_location: Denmark
+    indeed_country: Denmark
+    official_sources:
+      - denmark_workindenmark
+      - denmark_jobnet
+    immigration_terms:
+      - positive list
+      - fast-track scheme
+      - work permit
+      - visa sponsorship
+      - relocation support
+
+  # Destination additions (Phase 2). US/GB are explicit; GB is a country, not
+  # the EU template region (decision D6). No official source connector is wired
+  # yet, so official_sources is intentionally empty.
+  united_states:
+    display_name: United States
+    english_priority: true
+    jobspy_location: United States
+    indeed_country: USA
+    official_sources: []
+    immigration_terms:
+      - H-1B
+      - OPT
+      - STEM OPT
+      - visa sponsorship
+      - relocation support
+      - work authorization
+
+  united_kingdom:
+    display_name: United Kingdom
+    english_priority: true
+    jobspy_location: United Kingdom
+    indeed_country: United Kingdom
+    official_sources: []
+    immigration_terms:
+      - Skilled Worker visa
+      - Certificate of Sponsorship
+      - sponsor licence
+      - visa sponsorship
+      - relocation support

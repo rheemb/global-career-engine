@@ -1,0 +1,19 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday controlled calendar</title></head><body>
+<main><h1>Application Questions</h1><form onsubmit="return false"><fieldset><legend>When is the earliest date you would be able to start with us?</legend>
+<label>Month<input id="start-dateSectionMonth-input" data-automation-id="dateSectionMonth-input" value="01"></label>
+<label>Day<input id="start-dateSectionDay-input" data-automation-id="dateSectionDay-input" value="01"></label>
+<label>Year<input id="start-dateSectionYear-input" data-automation-id="dateSectionYear-input" value="2026"></label>
+</fieldset><button type="button" onclick="save()">Save and Continue</button></form></main>
+<script>
+const model={Month:1,Day:1,Year:2026};
+function render(){for(const part of ['Month','Day','Year']) document.getElementById('start-dateSection'+part+'-input').value=String(model[part]).padStart(part==='Year'?4:2,'0');}
+for(const part of ['Month','Day','Year']){
+ const input=document.getElementById('start-dateSection'+part+'-input');
+ input.addEventListener('input',()=>{model[part]=Number(part==='Month'?input.value.slice(0,1):input.value);if(part!=='Month')render();});
+ input.addEventListener('keydown',event=>{if(event.key==='ArrowUp'||event.key==='ArrowDown'){
+  event.preventDefault();model[part]+=event.key==='ArrowUp'?1:-1;render();
+ }});
+}
+function save(){document.querySelector('main').innerHTML='<h1>Review</h1><h2>Application Questions</h2><p>When is the earliest date you would be able to start with us?</p><p>'+String(model.Month).padStart(2,'0')+'/'+String(model.Day).padStart(2,'0')+'/'+model.Year+'</p><button type="button">Submit</button>';}
+if(new URLSearchParams(location.search).has('review')) save();
+</script></body></html>

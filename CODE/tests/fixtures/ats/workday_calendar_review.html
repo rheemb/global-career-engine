@@ -1,0 +1,10 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday calendar persistence</title></head><body>
+<h1>Review Your Application</h1><div id="card"><button type="button" id="edit">Edit</button><div><span>When is the earliest date you would be able to start with us?</span><div id="answer">01/01/2026</div></div></div><button type="button" id="submit">Submit</button>
+<script>
+window.submissions=0;document.getElementById('submit').onclick=()=>window.submissions++;
+let model={month:'01',day:'01',year:'2026'};
+const question='When is the earliest date you would be able to start with us?';
+function review(){document.querySelector('h1').textContent='Review Your Application';document.getElementById('card').innerHTML='<button type="button" id="edit">Edit</button><div><span>'+question+'</span><div id="answer">'+model.month+'/'+model.day+'/'+model.year+'</div></div>';document.getElementById('edit').onclick=edit;document.getElementById('submit').hidden=false;}
+function edit(){document.querySelector('h1').textContent='Application Questions';document.getElementById('submit').hidden=true;document.getElementById('card').innerHTML='<fieldset data-automation-id="formField-start"><legend>'+question+'</legend>'+['Month','Day','Year'].map(part=>'<label>'+part+'<input id="start-dateSection'+part+'-input" value="'+model[part.toLowerCase()]+'"></label>').join('')+'<button type="button" id="save">Save and Continue</button></fieldset>';document.querySelectorAll('input').forEach(input=>{let typed=false;input.addEventListener('keydown',()=>typed=true);input.addEventListener('blur',()=>{let part=input.id.match(/dateSection(Month|Day|Year)/)[1].toLowerCase();if(typed)model[part]=input.value;else input.value=model[part];});});document.getElementById('save').onclick=review;}
+document.getElementById('edit').onclick=edit;
+</script></body></html>

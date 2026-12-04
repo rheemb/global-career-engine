@@ -1,0 +1,7 @@
+/* S5 alignment only; reviewed/current identity remains in existing palettes. */
+#s5-gate-picker { display:flex; align-items:center; gap:8px; min-width:0; max-width:100%; flex:1 1 100%; }
+#s5-gate-picker select { min-width:0; max-width:100%; flex:1; }
+.drawer-footer { flex-wrap:wrap; }
+#drawer-message { flex:1 1 100%; overflow-wrap:anywhere; }
+.approval-card .mono, #panel-resume .mono, #panel-application .mono { white-space:normal; overflow-wrap:anywhere; }
+#panel-pipeline { min-width:0; }

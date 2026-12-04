@@ -1,0 +1,7 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday keyboard source search</title></head><body><h1>My Information</h1><div data-automation-id="multiSelectContainer"><label for="source--source">How Did You Hear About Us?</label><input id="source--source" placeholder="Search"><div data-automation-id="selectedItemList" id="selected"></div><div role="listbox" id="popup" hidden></div></div><script>
+const input=document.getElementById('source--source'),popup=document.getElementById('popup');
+function render(labels){popup.innerHTML='';labels.forEach(label=>{let row=document.createElement('div');row.setAttribute('data-automation-id','menuItem');row.setAttribute('aria-setsize',labels.length);row.innerHTML='<div data-automation-id="promptLeafNode"><div data-automation-id="promptOption" data-automation-label="'+label+'">'+label+'</div></div>';row.onclick=()=>{document.getElementById('selected').innerHTML='<span data-automation-id="selectedItem">'+label+'</span>';input.value='';popup.hidden=true;};popup.append(row);});}
+input.onclick=input.onfocus=()=>{if(location.search.includes('query-only'))return;popup.hidden=false;render(['Job Board','Social']);};
+let timer;input.onkeyup=()=>{popup.hidden=false;clearTimeout(timer);const labels=input.value.toLowerCase().includes('link')?['LinkedIn']:['Job Board','Social'];if(location.search.includes('delay'))timer=setTimeout(()=>render(labels),1500);else render(labels);};
+input.onkeydown=e=>{if(e.key==='Escape')popup.hidden=true;if(e.key==='Enter')e.preventDefault();};
+</script></body></html>

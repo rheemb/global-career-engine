@@ -1,0 +1,13 @@
+<!doctype html><html data-ats="workday-fixture"><title>Workday enter search</title><h1>My Experience</h1><div data-automation-id="multiSelectContainer"><label id="label">School or University</label><input id="education-6--school"><div data-automation-id="selectedItemList" id="chosen"></div><div role="listbox" aria-label="Options Expanded" id="popup" hidden></div></div><script>
+const input=document.querySelector('input'),chosen=document.getElementById('chosen');let popup=document.getElementById('popup');let searched=false;
+const source=location.search.includes('source'),want=source?'Linkedin Jobs':'University of Connecticut';if(source){input.id='source--source';document.getElementById('label').textContent='How Did You Hear About Us?';document.querySelector('h1').textContent='My Information';}
+function render(label){popup.hidden=false;popup.innerHTML='<div role="option" data-automation-id="menuItem" aria-selected="true" aria-setsize="1"><div data-automation-id="promptLeafNode"><div data-automation-id="promptOption" data-automation-label="'+label+'">'+label+'</div></div></div>';popup.onclick=()=>{};}
+if(location.search.includes('portal')){document.body.appendChild(popup);popup.setAttribute('aria-label','Search Results');}
+input.onclick=()=>{if(!location.search.includes('empty'))render(source?want:'Search');};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!searched){searched=true;if(location.search.includes('replace')){const fresh=document.createElement('div');fresh.setAttribute('role','listbox');fresh.setAttribute('aria-label','Search Results');popup.replaceWith(fresh);popup=fresh;}render(want);}else{chosen.innerHTML='<span data-automation-id="selectedItem">'+want+'</span>';input.value='';popup.hidden=true;}}};
+if(location.search.includes('listfocus')){
+  const search=input.onkeydown;
+  input.onfocus=()=>{if(searched){searched=false;popup.hidden=true;}};
+  input.onkeydown=e=>{search(e);if(e.key==='Enter'&&!popup.hidden){popup.tabIndex=-1;popup.focus();}};
+  popup.onkeydown=e=>{if(e.key==='Enter'&&searched){e.preventDefault();chosen.innerHTML='<span data-automation-id="selectedItem">'+want+'</span>';input.value='';popup.hidden=true;}};
+}
+</script></html>

@@ -1,0 +1,8 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday covered consent</title></head><body>
+<main><h1>Review Your Application</h1><form onsubmit="event.preventDefault();document.getElementById('audit').textContent='Unexpected submission'">
+<label id="consent-label"><input id="consent" type="checkbox">Explicit application consent</label>
+<button id="cover" type="submit" style="position:fixed;z-index:99999">Submit Application</button>
+</form><p id="audit">No submission</p></main><script>
+const label=document.getElementById('consent-label'), cover=document.getElementById('cover');
+const r=label.getBoundingClientRect();Object.assign(cover.style,{left:r.left+'px',top:r.top+'px',width:(r.width+20)+'px',height:(r.height+20)+'px'});
+</script></body></html>

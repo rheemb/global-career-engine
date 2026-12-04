@@ -1,0 +1,13 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday Review</title>
+<style>#degree-options{height:40px;width:240px;overflow-y:auto;position:relative}.spacer{height:200px}#rows{position:absolute;left:0;right:0;top:0}#rows div{height:20px}</style>
+</head><body><h2>My Experience</h2><h4>Education</h4><input id="education-16--schoolName" value="Example University">
+<button id="education-16--degree" aria-haspopup="listbox" aria-controls="degree-options">Select One</button>
+<div id="degree-options" role="listbox" hidden><div class="spacer"></div><div id="rows"></div></div>
+<script>
+const button=document.getElementById('education-16--degree'),list=document.getElementById('degree-options'),rows=document.getElementById('rows');
+function render(end){rows.innerHTML='';rows.style.top=end?'160px':'0px';for(const label of(end?['Master of Science','End Other']:['Bachelor of Science','Initial Other'])){
+ const option=document.createElement('div');option.setAttribute('role','option');option.textContent=label;
+ option.onclick=()=>{button.textContent=label;list.hidden=true;};rows.append(option);
+}}
+button.onclick=()=>{list.hidden=false;list.scrollTop=0;render(false);};list.onscroll=()=>render(list.scrollTop>0);render(false);
+</script></body></html>

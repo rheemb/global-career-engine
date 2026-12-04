@@ -1,0 +1,7 @@
+.page-header, .page-main { max-width: 72rem; margin-inline: auto; padding: 1rem; }
+.page-header, .page-header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.page-header { align-items: center; justify-content: space-between; }
+.page-main form { margin-block: 1rem; }
+.page-main :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.axis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.record-list { overflow-wrap: anywhere; }

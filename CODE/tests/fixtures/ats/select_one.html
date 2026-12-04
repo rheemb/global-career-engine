@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Application Questions</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    fieldset { margin-bottom: 1.25rem; }
+    legend { font-weight: 600; }
+    button[aria-haspopup="listbox"] { min-width: 10rem; text-align: left; }
+    ul[role="listbox"] { list-style: none; margin: 0.25rem 0 0; padding: 0; border: 1px solid #888; width: 10rem; }
+    ul[role="listbox"] li { padding: 0.35rem 0.6rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Application Questions</h1>
+    <p>* Indicates a required field</p>
+    <fieldset>
+      <legend>Are you legally authorized to work in the country where this job is located?*</legend>
+      <button id="q1" type="button" aria-haspopup="listbox" aria-label=" Select One Required" name="combo-q1">Select One</button>
+    </fieldset>
+    <fieldset>
+      <legend>Will you now, or in the future, require an employer sponsored visa to work?*</legend>
+      <button id="q2" type="button" aria-haspopup="listbox" aria-label=" Select One Required" name="combo-q2">Select One</button>
+    </fieldset>
+    <button id="save" type="button">Save and Continue</button>
+  </main>
+  <script>
+    // Workday shape: ONE transient listbox in the DOM while a combo is open;
+    // closed combos have no listbox at all. Selecting an option rewrites the
+    // trigger's text and aria-label exactly like GE's questionnaire.
+    var openList = null;
+    var keyboardOnly = new URLSearchParams(location.search).has('keyboard');
+    if (new URLSearchParams(location.search).has('prefilled')) {
+      document.getElementById('q1').textContent = 'Yes';
+      document.getElementById('q1').setAttribute('aria-label', ' Yes Required');
+    }
+    document.querySelectorAll('button[aria-haspopup="listbox"]').forEach(function (btn) {
+      if (keyboardOnly) btn.setAttribute('aria-controls', btn.id + '-options');
+      btn.addEventListener('click', function () {
+        if (openList) { openList.remove(); openList = null; }
+        var ul = document.createElement('ul');
+        if (keyboardOnly) ul.id = btn.id + '-options';
+        ul.setAttribute('role', 'listbox');
+        ul.tabIndex = -1;
+        var activeLabel = '';
+        function select(label) {
+          btn.textContent = label;
+          btn.setAttribute('aria-label', ' ' + label + ' Required');
+          btn.value = label.toLowerCase();
+          if (btn.id === 'q1' && new URLSearchParams(location.search).has('dynamic') && !document.getElementById('extra')) {
+            var extra = document.createElement('input');
+            extra.id = 'extra';
+            extra.setAttribute('aria-label', 'Conditional detail');
+            btn.parentElement.after(extra);
+          }
+          ul.remove();
+          openList = null;
+        }
+        ul.addEventListener('keydown', function (event) {
+          if (event.key.toLowerCase() === 'y') activeLabel = 'Yes';
+          if (event.key.toLowerCase() === 'n') activeLabel = 'No';
+          if (keyboardOnly && activeLabel) ul.setAttribute('aria-activedescendant', btn.id + '-' + activeLabel.toLowerCase());
+          if (event.key === 'Enter' && activeLabel) select(activeLabel);
+        });
+        ['Yes', 'No'].forEach(function (label) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          if (keyboardOnly) li.id = btn.id + '-' + label.toLowerCase();
+          li.textContent = label;
+          li.addEventListener('click', function () {
+            if (!keyboardOnly) select(label);
+          });
+          ul.appendChild(li);
+        });
+        document.body.appendChild(ul);
+        if (new URLSearchParams(location.search).has('partial')) {
+          ul.querySelectorAll('[role="option"]').forEach(function (option) {
+            option.setAttribute('aria-setsize', '5');
+          });
+        }
+        if (new URLSearchParams(location.search).has('virtual-no-aria')) {
+          // Only a viewport of a virtualized result set is rendered, but this
+          // tenant exposes no aria-setsize metadata.
+          ul.style.cssText = 'height:1em;overflow:auto';
+        }
+        if (new URLSearchParams(location.search).has('stale')) {
+          var stale = document.createElement('ul');
+          stale.setAttribute('role', 'listbox');
+          stale.style.cssText = 'position:absolute;left:1100px;top:760px';
+          stale.innerHTML = '<li role="option">Unrelated stale option</li>';
+          document.body.appendChild(stale);
+        }
+        openList = ul;
+        if (keyboardOnly) ul.focus();
+      });
+    });
+    document.getElementById('save').addEventListener('click', function () {
+      document.getElementById('status').textContent = 'saved';
+    });
+  </script>
+  <p id="status"></p>
+</body>
+</html>

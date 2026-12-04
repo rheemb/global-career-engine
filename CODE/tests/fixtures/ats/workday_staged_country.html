@@ -1,0 +1,15 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday staged country</title></head><body>
+<main><h1>My Information</h1><form onsubmit="return false">
+<button type="button" role="combobox" aria-haspopup="listbox" name="country" aria-required="true" aria-label="Country Select One Required"
+        aria-controls="countries" onclick="document.getElementById('countries').hidden=false">Select One</button>
+<div id="countries" role="listbox" hidden><div role="option">Select One</div></div>
+</form></main><script>
+document.addEventListener('keydown', e => { if(e.key === 'Escape') document.getElementById('countries').hidden=true; });
+if (!new URLSearchParams(location.search).has('never')) setTimeout(() => {
+  const button = document.querySelector('[name=country]');
+  button.textContent = 'United States of America';
+  button.setAttribute('aria-label', 'Country United States of America Required');
+  button.value = 'United States of America';
+  document.getElementById('countries').innerHTML = '<div role="option">Canada</div><div role="option">United States of America</div>';
+}, 2500);
+</script></body></html>

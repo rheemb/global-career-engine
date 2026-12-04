@@ -1,0 +1,33 @@
+job_boards:
+  enabled: true
+  provider: vendored_jobspy
+  sites:
+    - linkedin
+    - indeed
+    - google
+   # - glassdoor
+  results_wanted_per_query: 20
+  linkedin_fetch_description: true
+  request_delay_seconds: 2
+  max_queries_per_run: 100
+
+search:
+  enabled: false
+  provider: serpapi
+  max_results_per_query: 10
+  date_windows:
+    week: qdr:w
+    month: qdr:m
+
+official_sources:
+  enabled: true
+  connectors:
+    - canada_jobbank
+    - ireland_jobsireland
+    - netherlands_ind
+    - germany_make_it_in_germany
+    - germany_bundesagentur
+    - australia_workforce
+    - belgium_vdab
+    - belgium_actiris
+    - belgium_forem

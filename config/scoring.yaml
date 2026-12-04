@@ -1,0 +1,22 @@
+scores:
+  official_sponsor_match: 50
+  official_job_bank_7d: 40
+  official_job_bank_30d: 30
+  job_board_7d: 25
+  job_board_30d: 15
+  search_result_7d: 20
+  search_result_30d: 10
+  visa_sponsorship_phrase: 30
+  relocation_phrase: 25
+  work_permit_phrase: 20
+  high_demand_role: 15
+  multiple_recent_jobs: 10
+  english_country_priority: 10
+  staffing_penalty: -40
+  unknown_date_penalty: -30
+  missing_apply_link_penalty: -20
+
+priority:
+  high: 80
+  good: 50
+  possible: 30

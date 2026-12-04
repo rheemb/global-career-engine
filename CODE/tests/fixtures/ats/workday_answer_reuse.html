@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><title>Workday Answer Reuse</title></head><body>
+<h1>My Information</h1>
+<form onsubmit="document.body.dataset.submitted='yes'; return false">
+  <div data-automation-id="formField-postalCode">
+    <label for="postal">Postal Code</label><input id="postal" data-automation-id="postalCode">
+  </div>
+  <div data-automation-id="formField-phoneNumber">
+    <label for="phone">Phone Number*</label><input id="phone" type="tel" data-automation-id="phone-number">
+  </div>
+  <!-- A nearby popup is not evidence that plain contact inputs are typeaheads. -->
+  <div data-automation-id="formField-phoneExtension"><label for="phone-extension">Phone Extension</label><input id="phone-extension" name="phoneExtension" value="5551234567"></div>
+  <div role="listbox"><div role="option">LinkedIn</div><div role="option">Job Board</div></div>
+  <fieldset><legend>Have you ever been employed by or performed services for Example or its subsidiaries?</legend>
+    <label><input type="radio" id="prior-yes" value="yes">Yes</label>
+    <label><input type="radio" id="prior-no" value="no">No</label>
+  </fieldset>
+  <fieldset><legend>May we contact your manager?</legend>
+    <label><input type="radio" id="contact-yes" value="yes">Yes</label>
+    <label><input type="radio" id="contact-no" value="no">No</label>
+  </fieldset>
+  <fieldset><legend>Notification preference</legend>
+    <label><input type="radio" id="notifications" value="notifications">Notifications</label>
+    <label><input type="radio" id="notification-no" value="no">No</label>
+  </fieldset>
+  <fieldset id="styled"><legend>Were you previously employed by Styled Example?</legend>
+    <label><input style="display:none" type="radio" id="styled-yes" value="yes">Yes</label>
+    <label><input style="display:none" type="radio" id="styled-no" value="no">No</label>
+  </fieldset>
+  <fieldset id="rejected"><legend>Were you previously employed by Rejected Example?</legend>
+    <label><input type="radio" id="rejected-yes" value="yes">Yes</label>
+    <label><input type="radio" id="rejected-no" value="no">No</label>
+  </fieldset>
+</form>
+<script>
+document.querySelectorAll('#rejected input').forEach(input => input.addEventListener('change', () => { input.checked=false; }));
+</script>
+</body></html>

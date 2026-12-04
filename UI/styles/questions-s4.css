@@ -1,0 +1,14 @@
+/* S4 form alignment only; the existing current/reviewed palettes are retained. */
+.s4-answer { display:flex; flex-direction:column; gap:6px; min-width:0; font:inherit; }
+.s4-answer textarea,.s4-answer select { box-sizing:border-box; width:100%; min-width:0; border:1px solid var(--line); border-radius:var(--radius); padding:8px; background:var(--paper,#fff); color:var(--ink); font:inherit; }
+.s4-answer textarea { resize:vertical; min-height:90px; line-height:1.45; }
+.typed-choice { min-width:0; border:1px solid var(--line); padding:10px; border-radius:var(--radius); }
+.typed-choice legend { font:inherit; max-width:100%; }
+.typed-option { display:flex; align-items:center; gap:8px; padding:5px 0; }
+.s4-application-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.s4-application-head h3 { margin:0; }
+.company-question-group { min-width:0; }
+.company-question-group > .panel { margin-bottom:14px; }
+[data-question-group],[data-vault-row] { min-width:0; overflow-wrap:anywhere; }
+[data-draft-recovery] pre { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:600px) { [data-question-group] { padding:12px; } }

@@ -1,0 +1,26 @@
+# Country agent: United States (doc 09 §9.1). Same schema — proving generality,
+# not a Europe-only hack.
+version: 1
+country: US
+display: United States
+resume:
+  region: US
+  language: en
+  conventions:
+    photo: never
+    dob: never
+    marital_status: never
+    languages_section: never
+  ats_notes: "US resumes: no photo/dob/marital status ever (EEO norms); quantify impact"
+jd_analysis:
+  english_ok: true
+  immigration_signals:
+    - "H-1B"
+    - "OPT"
+    - "STEM OPT"
+    - "visa sponsorship"
+    - "work authorization"
+application_answers:
+  current_work_authorization: "Authorized to work in the US without sponsorship"
+portal_notes:
+  - "EEO demographic questions come from the vault or Needs Input — never inferred"

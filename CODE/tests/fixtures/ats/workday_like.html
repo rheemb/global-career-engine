@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Workday-like application — nested open shadow roots</title>
+</head>
+<body>
+  <h1>Apply — Senior Data Engineer</h1>
+  <p>Acme Corporation · Austin, TX</p>
+
+  <!-- Workday hosts its form inside nested open shadow roots. Both levels
+       below use attachShadow({mode:"open"}) — the Playwright locator engine
+       (page.locator) pierces open roots by default; page.$$ does not. -->
+  <my-application shadowmode="open">
+    <script>
+      class MyApplication extends HTMLElement {
+        connectedCallback() {
+          const root = this.attachShadow({ mode: "open" });
+          root.innerHTML = `
+            <fieldset>
+              <legend>Personal Information</legend>
+              <label>First name<input type="text" name="firstName" required></label>
+              <label>Last name<input type="text" name="lastName" required></label>
+              <label>Email<input type="email" name="email" required></label>
+              <label>Phone<input type="tel" name="phone" required></label>
+              <label>City<input type="text" name="city" required></label>
+            </fieldset>
+            <fieldset>
+              <legend>Eligibility</legend>
+              <label>Are you legally authorized to work in the United States?
+                <select name="workAuth" required>
+                  <option value="">Select...</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+              <label>Will you now or in the future require sponsorship?
+                <select name="sponsorship" required>
+                  <option value="">Select...</option>
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </label>
+            </fieldset>
+            <my-questions shadowmode="open"></my-questions>
+            <button type="button" data-wd="Continue">Continue</button>
+            <button type="button" data-wd="Save and submit">Save and submit</button>
+          `;
+        }
+      }
+      customElements.define("my-application", MyApplication);
+    </script>
+  </my-application>
+
+  <my-questions shadowmode="open">
+    <script>
+      class MyQuestions extends HTMLElement {
+        connectedCallback() {
+          // Nested one level deeper: the second shadow root the collector
+          // must pierce (hosted INSIDE my-application's shadow root when the
+          // custom element is used as a child there).
+          const root = this.attachShadow({ mode: "open" });
+          root.innerHTML = `
+            <fieldset>
+              <legend>Additional Questions</legend>
+              <label>How many years of Python experience do you have?
+                <input type="text" name="yearsPython" required>
+              </label>
+              <label>How did you hear about this role?
+                <select name="source" required>
+                  <option value="">Select...</option>
+                  <option value="jobboard">Job board</option>
+                  <option value="referral">Referral</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label>This role requires a background check. Do you consent?
+                <select name="consent" required>
+                  <option value="">Select...</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </label>
+            </fieldset>
+          `;
+        }
+      }
+      customElements.define("my-questions", MyQuestions);
+    </script>
+  </my-questions>
+</body>
+</html>

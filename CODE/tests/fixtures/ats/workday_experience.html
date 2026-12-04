@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html data-ats="workday-fixture"><head><meta charset="utf-8"><title>Workday Experience</title></head>
+<body><main><h2>My Experience</h2><section><h3>Work Experience</h3><div id="jobs"></div><button id="add">Add</button></section>
+<button>Save and Continue</button></main>
+<script>
+let next = 1;
+function add() {
+  const n = next++;
+  const row = document.createElement('div');
+  row.innerHTML = `<h4>Work Experience ${n}</h4>
+    <input id="workExperience-${n}--jobTitle" name="jobTitle" aria-label="Job Title">
+    <input id="workExperience-${n}--companyName" name="companyName" aria-label="Company">
+    <input id="workExperience-${n}--location" name="location" aria-required="${location.search.includes('required-location')}">
+    <input id="workExperience-${n}--currentlyWorkHere" type="checkbox">
+    <input id="workExperience-${n}--startDate-dateSectionMonth-input" aria-label="Month">
+    <input id="workExperience-${n}--startDate-dateSectionYear-input" aria-label="Year">
+    <input id="workExperience-${n}--endDate-dateSectionMonth-input" aria-label="Month">
+    <input id="workExperience-${n}--endDate-dateSectionYear-input" aria-label="Year">
+    <textarea id="workExperience-${n}--roleDescription"></textarea>
+    <button class="add-another">Add Another</button>`;
+  document.getElementById('jobs').appendChild(row);
+  row.querySelector('.add-another').onclick = add;
+}
+document.getElementById('add').onclick = add;
+</script></body></html>

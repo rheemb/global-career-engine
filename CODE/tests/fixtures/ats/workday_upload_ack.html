@@ -1,0 +1,42 @@
+<!doctype html><html><head><title>Workday Upload Acknowledgement</title></head><body>
+<h1>My Experience</h1>
+<div data-automation-id="attachments-FileUpload" id="resume-widget">
+  <h2>Resume/CV</h2><label for="resume">Resume (PDF)</label>
+  <input id="resume" type="file" accept=".pdf" style="display:none" data-automation-id="file-upload-input-ref">
+  <button type="button" data-automation-id="select-files" onclick="document.getElementById('resume').click()">Select files</button>
+  <output id="events">Upload events: 0</output>
+  <div id="resume-rows"></div>
+</div>
+<div data-automation-id="attachments-FileUpload" id="neighbor">
+  <div data-automation-id="file-upload-item"><div data-automation-id="file-upload-item-name">resume.pdf</div>
+    <div data-automation-id="file-upload-successful">Successfully Uploaded!</div></div>
+</div>
+<script>
+const mode=new URLSearchParams(location.search).get('mode') || 'success';
+const input=document.getElementById('resume');
+const rows=document.getElementById('resume-rows');
+function row(name,done){
+  const card=document.createElement('div');card.dataset.automationId='file-upload-item';
+  const label=document.createElement('div');label.dataset.automationId='file-upload-item-name';label.textContent=name;
+  const state=document.createElement('div');state.textContent=done?'Successfully Uploaded!':'Uploading...';
+  if(done)state.dataset.automationId='file-upload-successful';
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove file';
+  remove.onclick=()=>card.remove();
+  card.append(label,state,remove);rows.append(card);return state;
+}
+if(mode==='existing'||mode==='existing-no-picker')row('resume.pdf',true);
+if(mode==='duplicates'||mode==='duplicates-busy'){row('resume.pdf',true);row('resume.pdf',true);row('resume.pdf',true);}
+if(mode==='duplicates-busy')document.getElementById('resume-widget').setAttribute('aria-busy','true');
+if(mode==='existing-no-picker'){
+  input.remove();document.querySelector('[data-automation-id="select-files"]').remove();
+}
+input.addEventListener('change',()=>{
+  const name=input.files[0]?.name;if(!name)return;
+  document.getElementById('events').textContent='Upload events: '+(++window.uploadEvents);
+  const state=row(mode==='wrong-name'?'different-resume.pdf':name,false);
+  input.value=''; // Workday clears the native picker after the async upload starts.
+  if(mode==='pending'||mode==='existing')return;
+  setTimeout(()=>{state.dataset.automationId='file-upload-successful';state.textContent='Successfully Uploaded!';},700);
+});
+window.uploadEvents=0;
+</script></body></html>

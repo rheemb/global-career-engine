@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "gce-next/v1",
+          "default": "gce-next/v1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "$id": "urn:gce-next:v1:ChannelContext",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "access_policy_revision": {
+      "minimum": 1,
+      "title": "Access Policy Revision",
+      "type": "integer"
+    },
+    "automatic_notifications": {
+      "default": false,
+      "title": "Automatic Notifications",
+      "type": "boolean"
+    },
+    "channel": {
+      "enum": [
+        "ui",
+        "cli",
+        "telegram"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "displayed_approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "origin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Origin"
+    },
+    "principal_id": {
+      "minLength": 1,
+      "title": "Principal Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "gce-next/v1",
+      "default": "gce-next/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "workflow_id": {
+      "minLength": 1,
+      "title": "Workflow Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel",
+    "principal_id",
+    "workflow_id",
+    "access_policy_revision"
+  ],
+  "title": "ChannelContext",
+  "type": "object"
+}

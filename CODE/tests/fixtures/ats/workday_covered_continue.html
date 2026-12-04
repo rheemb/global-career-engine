@@ -1,0 +1,10 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday covered navigation</title></head><body>
+<main><h1>My Information</h1><form onsubmit="return false">
+<label>Country<input id="country" readonly value="United States of America"></label>
+<button type="button" id="next">Save and Continue</button>
+<div role="listbox" id="cover" style="position:fixed;z-index:99999;background:white"><div role="option">Uruguay</div></div>
+</form></main><script>
+const button=document.getElementById('next'), cover=document.getElementById('cover');
+const r=button.getBoundingClientRect();Object.assign(cover.style,{top:r.top+'px',left:r.left+'px',width:(r.width+10)+'px',height:(r.height+10)+'px'});
+cover.onclick=()=>{document.getElementById('country').value='Uruguay';document.querySelector('h1').textContent='Incorrect country selected';cover.hidden=true;};
+</script></body></html>

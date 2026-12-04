@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html data-ats="workday-fixture"><head><meta charset="utf-8"><title>Workday Prompt Options</title>
+<style>.opt{display:block}</style></head>
+<body><main><h2>My Information</h2>
+<label id="heard-label" for="source--source">How Did You Hear About Us?*</label>
+<input id="source--source" placeholder="Search" aria-labelledby="heard-label" autocomplete="off">
+<div role="listbox" id="heard-popup" aria-label="How Did You Hear About Us? options"></div>
+<script>
+const SETS = {
+  default: ["Agency", "Company Website", "Employee Referral", "Job Board", "LinkedIn", "Social Media"],
+  multi: ["Agency", "LinkedIn", "LinkedIn Talent Solutions", "Social Media"],
+  empty: [],
+  keyboard: ["Campus Campaign", "Career Websites", "Employee Referral", "Job Board", "Recruiting Event"],
+  'keyboard-rejected': ["Campus Campaign", "Career Websites", "Employee Referral", "Job Board", "Recruiting Event"]
+};
+const mode = new URLSearchParams(location.search).get('mode') || 'default';
+const popup = document.getElementById('heard-popup');
+const labels = SETS[mode] || SETS.default;
+labels.forEach((label, i) => {
+  const item = document.createElement('div');
+  item.setAttribute('data-automation-id', 'menuItem');
+  item.setAttribute('role', 'option');
+  item.setAttribute('tabindex', '-1');
+  item.setAttribute('aria-setsize', String(labels.length));
+  item.setAttribute('aria-posinset', String(i + 1));
+  item.setAttribute('aria-selected', 'false');
+  const leaf = document.createElement('div');
+  leaf.setAttribute('data-automation-id', 'promptOption');
+  leaf.setAttribute('data-automation-label', label);
+  leaf.textContent = label;
+  item.appendChild(leaf);
+  popup.appendChild(item);
+});
+const box = document.getElementById('source--source');
+box.addEventListener('input', () => {
+  if (mode.startsWith('keyboard')) return; // the unfiltered categories omit the nested source
+  const q = box.value.toLowerCase();
+  document.querySelectorAll('[data-automation-id="promptOption"]').forEach(el => {
+    const keep = !q || (el.getAttribute('data-automation-label') || '').toLowerCase().includes(q);
+    el.parentElement.style.display = keep ? '' : 'none';
+  });
+});
+if (mode.startsWith('keyboard')) {
+  popup.hidden = true;
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { popup.hidden = true; return; }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (!box.value.toLowerCase().startsWith('link')) return;
+    const pill = document.createElement('div');
+    pill.setAttribute('data-automation-id', 'selectedItemList');
+    const label = document.createElement('span');
+    label.textContent = mode === 'keyboard-rejected' ? 'LinkedIn Talent Solutions' : 'LinkedIn';
+    pill.appendChild(label);
+    box.parentElement.appendChild(pill);
+    box.value = '';
+    popup.hidden = true;
+  });
+  const open = () => { if (!document.querySelector('[data-automation-id="selectedItemList"]')) popup.hidden = false; };
+  box.addEventListener('focus', open);
+  box.addEventListener('click', open);
+}
+</script></main></body></html>

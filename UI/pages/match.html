@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match explanation · Global Career Engine</title>
+  <link rel="stylesheet" href="/static/styles/tokens.css">
+  <link rel="stylesheet" href="/static/styles/components.css">
+  <link rel="stylesheet" href="/static/styles/pages.css">
+</head>
+<body>
+  <header class="page-header"><a href="/">Global Career Engine</a>
+    <nav aria-label="Application records"><a href="/tracking">Tracking</a> <a href="/receipts">Receipts</a>
+      <a href="/match" aria-current="page">Match</a> <a href="/health">Health</a></nav>
+  </header>
+  <main class="page-main">
+    <h1>Match explanation</h1>
+    <form id="match-form">
+      <label for="workflow-id">Workflow ID</label>
+      <input id="workflow-id" name="workflow_id" required>
+      <button type="submit">Load assessment</button>
+    </form>
+    <p id="match-alert" role="alert" hidden></p>
+    <div id="match-result" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/static/pages/match.js"></script>
+</body>
+</html>

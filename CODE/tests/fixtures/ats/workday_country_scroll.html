@@ -1,0 +1,65 @@
+<!doctype html><html data-ats="workday-fixture"><head><meta charset="utf-8"><title>Workday country popup fixture</title>
+<style>
+  #country-list { max-height: 200px; width: 260px; overflow-y: auto; border: 1px solid #888; padding: 0; margin: 4px 0; }
+  #country-list [role="option"] { display: block; height: 30px; line-height: 30px; cursor: pointer; }
+  #stale { position: absolute; left: 950px; top: 500px; }
+</style></head><body><main><h1>My Information</h1><form>
+<label for="country">Country</label>
+<button id="country" type="button" role="combobox" aria-haspopup="listbox" aria-controls="country-list" aria-expanded="false">Select One</button>
+<div id="country-list" role="listbox" hidden></div>
+</form></main>
+<div id="stale" role="listbox"><div role="option">Unrelated option</div></div>
+<script>
+const params = new URLSearchParams(location.search);
+const mode = params.get('mode') || 'full';
+const button = document.getElementById('country');
+const list = document.getElementById('country-list');
+if (params.has('stale-target')) {
+  document.querySelector('#stale [role="option"]').textContent = 'United States';
+  document.body.insertBefore(document.getElementById('stale'), document.querySelector('main'));
+}
+const addOption = (name) => {
+  const option = document.createElement('div');
+  option.setAttribute('role', 'option');
+  option.textContent = name;
+  option.onclick = () => {
+    button.textContent = params.has('reject') ? 'Select One' : params.has('similar') ? name + ' of America' : name;
+    list.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+  };
+  list.appendChild(option);
+};
+if (mode === 'full' || mode === 'recycle') {
+  for (let i = 0; i < 249; i++) addOption('Region ' + String(i).padStart(3, '0'));
+  addOption('United States');
+  if (mode === 'recycle') {
+    list.addEventListener('scroll', () => {
+      if (list.scrollTop > 100) list.querySelector('[role="option"]').textContent = 'Recycled region';
+    });
+  }
+} else {
+  for (let i = 0; i < 5; i++) addOption('Region ' + i);
+  addOption('United States');
+  const spacer = document.createElement('div');
+  spacer.style.height = '4500px';
+  list.appendChild(spacer);
+  if (mode === 'virtual') {
+    list.addEventListener('scroll', () => {
+      if (list.scrollTop > 100) {
+        list.querySelectorAll('[role="option"]').forEach((el, i) => { el.textContent = 'Later region ' + i; });
+      }
+    });
+  }
+  if (mode === 'lazy') {
+    let appended = false;
+    list.addEventListener('scroll', () => {
+      if (!appended && list.scrollTop > 100) {
+        appended = true;
+        addOption('Later region');
+      }
+    });
+  }
+}
+button.onclick = () => { list.hidden = false; button.setAttribute('aria-expanded', 'true'); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { list.hidden = true; button.setAttribute('aria-expanded', 'false'); } });
+</script></body></html>

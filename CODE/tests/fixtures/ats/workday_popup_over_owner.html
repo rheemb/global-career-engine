@@ -1,0 +1,20 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday read-only popup safety</title></head><body>
+<main><h1>My Information</h1><form onsubmit="return false">
+<button type="button" name="country" value="United States of America" aria-haspopup="listbox" aria-controls="country-options"
+        aria-label="Country United States of America Required" onclick="openList()">United States of America</button>
+<div id="country-options" role="listbox" hidden style="position:fixed;z-index:10000;background:white">
+<div role="option" style="height:32px" onclick="pick('Uruguay')">Uruguay</div>
+<div role="option" style="height:32px" onclick="pick('United States of America')">United States of America</div></div>
+</form></main><script>
+const button=document.querySelector('[name=country]'), popup=document.getElementById('country-options');
+function openList(){
+ const r=button.getBoundingClientRect(); popup.style.top=r.top+'px'; popup.style.left=r.left+'px';
+ popup.style.width=(r.width+20)+'px'; popup.hidden=false;
+}
+function pick(value){button.value=value;button.textContent=value;popup.hidden=true;}
+// Default mode ignores Escape. The popup covers its trigger, so a forced
+// trigger click actually lands on the first option and changes the country.
+document.addEventListener('keydown', e=>{
+ if(e.key==='Escape' && new URLSearchParams(location.search).has('escape-select')) pick('Uruguay');
+});
+</script></body></html>

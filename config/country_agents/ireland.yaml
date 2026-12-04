@@ -1,0 +1,26 @@
+# Country agent: Ireland (doc 09 §9.1). Critical Skills Employment Permit
+# vocabulary already lives in countries.yaml; this file adds the agent policy.
+version: 1
+country: IE
+display: Ireland
+resume:
+  region: EU
+  language: en
+  conventions:
+    photo: never
+    dob: never
+    marital_status: never
+    languages_section: optional
+    spelling: british
+  ats_notes: "Irish CVs follow UK conventions: British-English spelling, no photo/dob"
+jd_analysis:
+  english_ok: true
+  immigration_signals:
+    - "Critical Skills Employment Permit"
+    - "employment permit"
+    - "visa sponsorship"
+application_answers:
+  current_work_authorization: "Requires sponsorship — Critical Skills Employment Permit"
+  relocation: "Willing to relocate"
+portal_notes:
+  - "Employment-permit questions must come from the owner's vault answer"

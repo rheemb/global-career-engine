@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "global-career-engine-next"
+version = "0.3.0"
+description = "Self-contained, multi-country agentic job-search engine (refactored from layoff-pilot + career-voyage)."
+requires-python = ">=3.11"
+# Single dependency authority (W0, gap G1): everything the runtime actually
+# needs lives here. requirements.txt is a one-line shim that installs this
+# project in editable mode. loguru was dropped (unused in src/, audit M3).
+dependencies = [
+  "pydantic>=2.7",
+  "jsonschema>=4.22",
+  "pyyaml>=6.0",
+  "polars>=1.0",
+  "duckdb>=1.0",
+  "pandas>=2.1",
+  "python-dotenv>=1.0",
+  "python-telegram-bot>=21.0",
+  "tenacity>=8.2",
+  # File-format engines used by the import/upload paths (xlsx via polars+openpyxl,
+  # docx via python-docx); surfaced as undeclared at runtime by the W0 upload tests.
+  "openpyxl>=3.1",
+  "xlrd==2.0.1",  # Actual legacy XLS, converted into the same Polars pipeline.
+  "python-docx>=1.1",
+  # Graph runtime: the shared workflow runs on LangGraph; the deterministic
+  # in-process runner remains as a fallback when the checkpoint extra is absent.
+  "langgraph>=0.2",
+  "langgraph-checkpoint-sqlite>=2.0",
+  # LLM providers (optional at runtime via .env keys, but always installed so
+  # `llm_enabled()` can flip on without a second install step).
+  "langchain-core>=0.2",
+  "langchain-openai>=0.1",
+  "langchain-anthropic>=0.1",
+  "langchain-deepseek>=0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "psutil>=5.9", "pytest-asyncio>=0.23", "playwright>=1.40"]
+# Upstream JobSpy (vendored under src/etl/vendor/jobspy) needs these at runtime.
+# They are optional because tests inject a fake scraper and never scrape live.
+etl-vendor = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "numpy>=1.26",
+  "tls-client>=1.0",
+  "markdownify>=1.1",
+  "regex>=2024.4.28",
+]
+# Optional live-model/decision support beyond the core provider set: TypeSafe
+# JEV only (jev.py imports langchain_typesafe when TYPESAFE_API_KEY is set).
+llm = [
+  "langchain-typesafe>=0.1",
+]
+gmail = [
+  "langchain-google-community[gmail]",
+]
+
+# Package mapping (decision D3): the physical `src/` directory is the import
+# root (src-layout). The requested subdirectories are top-level import
+# packages/modules:
+#     workflow.*    -> src/workflow/
+#     etl.*         -> src/etl/
+#     ingestion.*   -> src/ingestion/
+#     db.*          -> src/db/
+#     paths         -> src/paths.py
+# The distribution name is `global-career-engine`.
+[tool.setuptools]
+package-dir = { "" = "CODE" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["CODE"]
+include = ["src", "src.*"]
+
+[tool.setuptools.package-data]
+"src.db" = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+pythonpath = ["CODE", "CODE/tests"]
+testpaths = ["CODE/tests", "tests"]
+asyncio_default_fixture_loop_scope = "function"

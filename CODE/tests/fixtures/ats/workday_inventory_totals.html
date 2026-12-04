@@ -1,0 +1,15 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday counted application inventory</title></head><body>
+<button>operator@example.test</button><h1>Candidate Home</h1>
+<section data-automation-id="applicationsSectionHeading"><h2>My Applications (2)</h2>
+<div id="tabs"></div><table data-automation-id="taskListContainer"><thead><tr><th>Job</th><th>Status</th></tr></thead><tbody>
+<tr data-automation-id="taskListRow"><td><a href="https://acme.wd5.myworkdayjobs.com/Careers/job/Remote/Role_JR2027678">Data Engineer</a></td><td data-automation-id="applicationStatus">Not Submitted</td></tr>
+<tr data-automation-id="taskListRow"><td><a href="https://acme.wd5.myworkdayjobs.com/Careers/job/Remote/Other_JR1111">Another role</a></td><td data-automation-id="applicationStatus">Application Received</td></tr>
+</tbody></table></section><script>
+const mode=new URLSearchParams(location.search).get('mode');
+if(mode==='no-total') document.querySelector('h2').textContent='My Applications';
+if(mode==='wrong-total') document.querySelector('h2').textContent='My Applications (3)';
+if(mode==='tabs'){
+ document.querySelector('h2').textContent='My Applications';
+ document.getElementById('tabs').innerHTML='<button role="tab" aria-selected="true">Active (2)</button><button role="tab" aria-selected="false">Inactive (0)</button>';
+}
+</script></body></html>

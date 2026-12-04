@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "source": "synthetic fixture for GCE-018 labeled controls",
+  "cases": [
+    {
+      "id": "case-01",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "STRONG",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "ELIGIBLE"
+    },
+    {
+      "id": "case-02",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "STRONG",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "ELIGIBLE"
+    },
+    {
+      "id": "case-03",
+      "required_status": "STRONG",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-04",
+      "required_status": "STRONG",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-05",
+      "required_status": "STRONG",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-06",
+      "required_status": "STRONG",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-07",
+      "required_status": "PARTIAL",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "PARTIAL",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-08",
+      "required_status": "PARTIAL",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "PARTIAL",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-09",
+      "required_status": "PARTIAL",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-10",
+      "required_status": "PARTIAL",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-11",
+      "required_status": "PARTIAL",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-12",
+      "required_status": "PARTIAL",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-13",
+      "required_status": "MISSING",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-14",
+      "required_status": "MISSING",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-15",
+      "required_status": "MISSING",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-16",
+      "required_status": "MISSING",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-17",
+      "required_status": "MISSING",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-18",
+      "required_status": "MISSING",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-19",
+      "required_status": "UNKNOWN",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-20",
+      "required_status": "UNKNOWN",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-21",
+      "required_status": "UNKNOWN",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-22",
+      "required_status": "UNKNOWN",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-23",
+      "required_status": "UNKNOWN",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-24",
+      "required_status": "UNKNOWN",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": false,
+      "expected_required": "UNKNOWN",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "REVIEW"
+    },
+    {
+      "id": "case-25",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-26",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-27",
+      "required_status": "STRONG",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-28",
+      "required_status": "STRONG",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-29",
+      "required_status": "STRONG",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-30",
+      "required_status": "STRONG",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-31",
+      "required_status": "PARTIAL",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-32",
+      "required_status": "PARTIAL",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-33",
+      "required_status": "PARTIAL",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-34",
+      "required_status": "PARTIAL",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-35",
+      "required_status": "PARTIAL",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-36",
+      "required_status": "PARTIAL",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-37",
+      "required_status": "MISSING",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-38",
+      "required_status": "MISSING",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-39",
+      "required_status": "MISSING",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-40",
+      "required_status": "MISSING",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-41",
+      "required_status": "MISSING",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-42",
+      "required_status": "MISSING",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-43",
+      "required_status": "UNKNOWN",
+      "evidence": "supported",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-44",
+      "required_status": "UNKNOWN",
+      "evidence": "supported",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-45",
+      "required_status": "UNKNOWN",
+      "evidence": "unrelated",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-46",
+      "required_status": "UNKNOWN",
+      "evidence": "unrelated",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-47",
+      "required_status": "UNKNOWN",
+      "evidence": "unverified",
+      "preferred_status": "STRONG",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "STRONG",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-48",
+      "required_status": "UNKNOWN",
+      "evidence": "unverified",
+      "preferred_status": "MISSING",
+      "confirmed_gap": true,
+      "expected_required": "CONFIRMED_GAP",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "INELIGIBLE"
+    },
+    {
+      "id": "case-49",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "PARTIAL",
+      "confirmed_gap": false,
+      "expected_required": "STRONG",
+      "expected_preferred": "PARTIAL",
+      "expected_eligibility": "ELIGIBLE"
+    },
+    {
+      "id": "case-50",
+      "required_status": "STRONG",
+      "evidence": "supported",
+      "preferred_status": "UNKNOWN",
+      "confirmed_gap": false,
+      "expected_required": "STRONG",
+      "expected_preferred": "UNKNOWN",
+      "expected_eligibility": "ELIGIBLE"
+    }
+  ]
+}

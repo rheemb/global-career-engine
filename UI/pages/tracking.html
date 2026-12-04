@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking — Global Career Engine</title>
+<link rel="stylesheet" href="/static/styles/tokens.css">
+<link rel="stylesheet" href="/static/styles/components.css">
+<link rel="stylesheet" href="/static/styles/pages.css">
+</head>
+<body class="page-shell" data-page="tracking">
+<header class="page-topbar">
+  <a class="page-brand" href="/">global career engine</a>
+  <nav class="page-nav" aria-label="Connected views">
+    <a href="/tracking" aria-current="page">Tracking</a>
+    <a href="/receipts">Receipts</a>
+    <a href="/match">Match</a>
+    <a href="/health">Health</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Application tracking</h1>
+  <p class="lede">Typed events only. A workflow status never becomes an employer outcome, and a submission claim requires verified evidence or a labelled manual attestation.</p>
+  <p id="tracking-alert" class="alert" role="alert" tabindex="-1" hidden></p>
+  <p id="tracking-status" class="muted" role="status" aria-live="polite"></p>
+
+  <section class="panel" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">Workflow</h2>
+    <form id="lookup-form" class="page-form" autocomplete="off">
+      <label>Workflow id
+        <input name="workflow_id" id="workflow-id" required aria-describedby="lookup-reason">
+      </label>
+      <button type="submit" id="lookup-submit">Load tracking</button>
+      <p id="lookup-reason" class="disabled-reason">Enter a workflow id, then load its projection.</p>
+    </form>
+  </section>
+
+  <section id="tracking-panel" class="stack" aria-busy="false" aria-label="Tracking projection">
+    <div class="panel"><p class="empty-state">No projection loaded yet.</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="stage-title">
+    <h2 id="stage-title">Stage</h2>
+    <form id="stage-form" class="page-form" autocomplete="off">
+      <label>Stage
+        <select name="stage">
+          <option>PREPARING</option>
+          <option>READY_FOR_REVIEW</option>
+          <option>SUBMITTED</option>
+          <option>FAILED</option>
+        </select>
+      </label>
+      <label>Note
+        <input name="note" placeholder="Optional">
+      </label>
+      <button type="submit" id="stage-submit" disabled aria-describedby="stage-reason">Record stage</button>
+      <p id="stage-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="outcome-title">
+    <h2 id="outcome-title">Employer outcome</h2>
+    <form id="outcome-form" class="page-form" autocomplete="off">
+      <label>Outcome
+        <select name="outcome">
+          <option>pending</option>
+          <option>interview</option>
+          <option>offer</option>
+          <option>rejected</option>
+          <option>withdrawn</option>
+          <option>unknown</option>
+        </select>
+      </label>
+      <label>Note
+        <input name="note" placeholder="Optional">
+      </label>
+      <button type="submit" id="outcome-submit" disabled aria-describedby="outcome-reason">Record outcome</button>
+      <p id="outcome-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <form id="contact-form" class="page-form" autocomplete="off">
+      <label>Contact id
+        <input name="contact_id" placeholder="c1">
+      </label>
+      <label>Name
+        <input name="name" placeholder="Recruiter name">
+      </label>
+      <label>Email
+        <input name="email" type="email" placeholder="name@example.invalid">
+      </label>
+      <label>Role
+        <input name="role" placeholder="Recruiter">
+      </label>
+      <label>Company
+        <input name="company" placeholder="Employer">
+      </label>
+      <button type="submit" id="contact-submit" disabled aria-describedby="contact-reason">Add contact</button>
+      <p id="contact-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="note-title">
+    <h2 id="note-title">Note</h2>
+    <form id="note-form" class="page-form" autocomplete="off">
+      <label>Note
+        <textarea name="note_text" rows="3" placeholder="What happened?"></textarea>
+      </label>
+      <button type="submit" id="note-submit" disabled aria-describedby="note-reason">Add note</button>
+      <p id="note-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="reminder-title">
+    <h2 id="reminder-title">Reminder</h2>
+    <p class="muted">Reminders are outbox intents only. Nothing is sent automatically.</p>
+    <form id="reminder-form" class="page-form" autocomplete="off">
+      <label>Reminder id
+        <input name="reminder_id" placeholder="rem-1">
+      </label>
+      <label>Label
+        <input name="label" placeholder="Follow up">
+      </label>
+      <label>Due
+        <input name="due_at" type="datetime-local">
+      </label>
+      <label>Timezone
+        <input name="timezone" placeholder="UTC">
+      </label>
+      <button type="submit" id="reminder-submit" disabled aria-describedby="reminder-reason">Schedule reminder</button>
+      <p id="reminder-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="claim-title">
+    <h2 id="claim-title">Submission claim</h2>
+    <form id="claim-form" class="page-form" autocomplete="off">
+      <label>Manual attestation (only if you submitted outside this system)
+        <textarea name="attestation" rows="2" placeholder="I submitted on the employer site on ..."></textarea>
+      </label>
+      <button type="submit" id="claim-submit" disabled aria-describedby="claim-reason">Record labelled attestation</button>
+      <p id="claim-reason" class="disabled-reason">Load a workflow to enable this action.</p>
+    </form>
+  </section>
+</main>
+<script type="module" src="/static/pages/tracking.js"></script>
+</body>
+</html>

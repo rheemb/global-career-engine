@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "record_id": {
+          "minLength": 1,
+          "title": "Record Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "gce-next/v1",
+          "default": "gce-next/v1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "$id": "urn:gce-next:v1:ExperienceFact",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_uses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Uses",
+      "type": "array"
+    },
+    "approved_answer_refs": {
+      "items": {
+        "$ref": "#/$defs/RevisionRef"
+      },
+      "title": "Approved Answer Refs",
+      "type": "array"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "conditions": {
+      "additionalProperties": true,
+      "title": "Conditions",
+      "type": "object"
+    },
+    "experience_type": {
+      "default": "unknown",
+      "enum": [
+        "professional",
+        "personal",
+        "academic",
+        "mixed",
+        "unknown"
+      ],
+      "title": "Experience Type",
+      "type": "string"
+    },
+    "fact": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "future_reuse_approved": {
+      "default": false,
+      "title": "Future Reuse Approved",
+      "type": "boolean"
+    },
+    "last_confirmed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Confirmed At"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quantity"
+    },
+    "schema_version": {
+      "const": "gce-next/v1",
+      "default": "gce-next/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Refs",
+      "type": "array"
+    },
+    "status": {
+      "default": "unverified",
+      "enum": [
+        "unverified",
+        "approved",
+        "revoked",
+        "superseded"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "subject": {
+      "minLength": 1,
+      "title": "Subject",
+      "type": "string"
+    },
+    "supported_intervals": {
+      "items": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": "object"
+      },
+      "title": "Supported Intervals",
+      "type": "array"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "enum": [
+            "years",
+            "months",
+            "hours"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    }
+  },
+  "required": [
+    "fact",
+    "subject"
+  ],
+  "title": "ExperienceFact",
+  "type": "object"
+}

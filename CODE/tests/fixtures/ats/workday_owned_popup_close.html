@@ -1,0 +1,14 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday popup dismissal</title></head><body>
+<main><h1>Application Questions</h1><form onsubmit="return false">
+<fieldset><legend>Authorization question</legend><button type="button" name="authorization" aria-haspopup="listbox" aria-controls="auth-options" onclick="toggle('auth-options')">Select One</button>
+<div id="auth-options" role="listbox" hidden><div role="option">Yes</div><div role="option">No</div></div></fieldset>
+<fieldset><legend>Relocation question</legend><button type="button" name="relocation" aria-haspopup="listbox" aria-controls="relocation-options" onclick="toggle('relocation-options')">Select One</button>
+<div id="relocation-options" role="listbox" hidden><div role="option">Yes</div><div role="option">No</div></div></fieldset>
+</form></main><script>
+// This widget ignores Escape; an outside trigger first dismisses the old list.
+function toggle(id) {
+  const open = [...document.querySelectorAll('[role=listbox]')].find(el => !el.hidden);
+  if (open) { open.hidden = true; return; }
+  document.getElementById(id).hidden = false;
+}
+</script></body></html>

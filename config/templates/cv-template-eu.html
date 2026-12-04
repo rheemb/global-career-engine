@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="{{LOCALE}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curriculum Vitae</title>
+<style>
+  /* European (EU/A4) CV layout. Placeholders are filled by the deterministic
+     renderer; this template never invents country-specific biography facts. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page { size: {{PAGE_SIZE}}; margin: {{MARGINS}}; }
+  body {
+    background: #fff;
+    font-family: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10pt; line-height: 1.3; color: #1a1a1a;
+    width: 100%;
+  }
+  .resume { width: 100%; padding: 0.5in 0.6in; }
+
+  .header { border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; margin-bottom: 8px; }
+  .name { font-size: 22pt; font-weight: bold; line-height: 1.2; margin-bottom: 2px; }
+  .title { font-size: 11pt; font-weight: normal; color: #333; }
+  .contact-row, .links-row { font-size: 9pt; margin-top: 2px; }
+  .right-header a { color: #0066cc; text-decoration: none; }
+
+  .section { margin-top: 8px; margin-bottom: 4px; }
+  .section-title {
+    font-size: 12pt; font-weight: bold; text-transform: uppercase;
+    letter-spacing: 0.6px; color: #1a1a1a;
+    border-bottom: 1px solid #999; padding-bottom: 1px; margin-bottom: 5px;
+  }
+  .summary { font-size: 10pt; line-height: 1.35; margin-bottom: 4px; text-align: justify; }
+
+  .entry { margin-bottom: 7px; }
+  .entry-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; margin-bottom: 1px;
+  }
+  .entry-title { font-weight: bold; font-size: 10pt; }
+  .entry-date { font-weight: normal; font-style: italic; font-size: 9pt; white-space: nowrap; }
+
+  ul { margin: 2px 0 3px 18px; padding-left: 0; list-style: square; }
+  li { margin-bottom: 1px; line-height: 1.3; font-size: 10pt; }
+
+  .skills-grid { width: 100%; margin-top: 2px; border-collapse: collapse; }
+  .skills-grid td { vertical-align: top; padding: 1px 0; font-size: 10pt; }
+  .skills-label { font-weight: bold; width: 150px; white-space: nowrap; }
+
+  @media print {
+    body { background: white; width: 100%; }
+    .resume { padding: 0; max-width: calc(210mm - 1.2in); }
+    .contact-row, .links-row { overflow-wrap: anywhere; }
+    a { text-decoration: none; color: black; }
+    .entry { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="resume">
+
+  <div class="header">
+    <div class="left-header">
+      <div class="name">{{NAME}}</div>
+      <div class="title">{{ROLE_TARGET}}</div>
+    </div>
+    <div class="right-header">
+      <div class="contact-row">{{CONTACT_LINE1}}</div>
+      <div class="links-row">{{CONTACT_LINE2}}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <div class="summary">{{SUMMARY_TEXT}}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education</div>
+    {{EDUCATION}}
+  </div>
+
+  <div class="section">
+    <div class="section-title">Experience</div>
+    {{EXPERIENCE}}
+  </div>
+
+  <div class="section">
+    <div class="section-title">Projects</div>
+    {{PROJECTS}}
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <table class="skills-grid">
+      {{SKILLS}}
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

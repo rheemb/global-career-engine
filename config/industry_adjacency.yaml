@@ -1,0 +1,26 @@
+# industry_adjacency.yaml — the liberal-matching graph (03-agent-system-spec §3.5).
+#
+# Adding an industry family = edit this file. Zero pipeline code.
+#
+# families.<industry>.peers   industries treated as transferable context. A peer
+#                             hit yields PARTIAL + adjacency_used, never STRONG.
+# families.<industry>.weight  peer coverage factor: direct 1.0 × weight.
+# terms.<industry>            optional vocabulary hints; a requirement term not
+#                             covered directly is looked up through these.
+#                             Hints boost recall; they never upgrade a status.
+version: 1
+
+families:
+  healthcare: {peers: [pharma, clinical_trials, life_sciences], weight: 0.7}
+  pharma: {peers: [healthcare, biotech, clinical_trials], weight: 0.7}
+  finance: {peers: [insurance, banking, fintech], weight: 0.7}
+  insurance: {peers: [finance, banking, healthcare], weight: 0.6} # insurance↔healthcare claims
+
+terms:
+  pharma: [GxP, clinical trials, pharmacovigilance, regulatory submissions]
+  clinical_trials: [clinical trials, CDISC, SDTM, eCRF, study startup]
+  life_sciences: [biotech, laboratory, LIMS]
+  biotech: [biotech, assay, bench data]
+  insurance: [claims, underwriting, policy administration, actuarial]
+  banking: [core banking, payments, settlements]
+  fintech: [payments, ledger, KYC]

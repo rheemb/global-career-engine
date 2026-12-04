@@ -1,0 +1,25 @@
+# Country agent: Netherlands (doc 09 §9.1 schema). One file per destination.
+# Adding a country = this file + a config/countries.yaml entry. No pipeline code.
+version: 1
+country: NL
+display: Netherlands
+resume:
+  region: EU
+  language: en
+  conventions:
+    photo: never
+    dob: never
+    marital_status: never
+    languages_section: optional
+  ats_notes: "Dutch employers accept English CVs for tech; keep entries reversed-chronological"
+jd_analysis:
+  english_ok: true
+  immigration_signals:
+    - "visa sponsorship"
+    - "30% ruling"
+    - "highly skilled migrant"
+application_answers:
+  current_work_authorization: "Requires sponsorship — IND highly skilled migrant visa"
+  relocation: "Willing to relocate"
+portal_notes:
+  - "Workday NL often asks for BTW number only at offer stage — leave blank honestly"

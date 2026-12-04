@@ -1,0 +1,6 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday native-submit field guard</title></head><body>
+<main><h1>Review Your Application</h1><form onsubmit="event.preventDefault();document.getElementById('audit').textContent='Unexpected submission'">
+<button type="submit" role="combobox" name="country" aria-haspopup="listbox" aria-controls="countries"
+        onclick="document.getElementById('countries').hidden=false">Select One</button>
+<div id="countries" role="listbox" hidden><div role="option" onclick="document.querySelector('[name=country]').textContent=this.textContent;this.parentElement.hidden=true">United States of America</div></div>
+</form><p id="audit">No submission</p></main></body></html>

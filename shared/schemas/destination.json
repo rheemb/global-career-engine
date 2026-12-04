@@ -1,0 +1,391 @@
+{
+  "$defs": {
+    "PageObservation": {
+      "additionalProperties": false,
+      "description": "Service-owned inspection output, never populated from provider apply fields.\n\nIdentity must be read from this job's content, not inferred from title/host.\nemployer_hosts records independently established employer associations for\ncustom domains; association_refs identifies that supporting observation.\napply_links are content-owned links (including rendered links), not guesses.",
+      "properties": {
+        "apply_links": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Apply Links",
+          "type": "array"
+        },
+        "association_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Association Refs",
+          "type": "array"
+        },
+        "content_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "employer_hosts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Employer Hosts",
+          "type": "array"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequisitionIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "jd_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Jd Refs",
+          "type": "array"
+        },
+        "kind": {
+          "default": "unknown",
+          "enum": [
+            "posting",
+            "application",
+            "board_native",
+            "login",
+            "expired",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "method": {
+          "default": "http",
+          "enum": [
+            "http",
+            "rendered",
+            "official_feed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "status_code": {
+          "default": 200,
+          "title": "Status Code",
+          "type": "integer"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "observed_at",
+        "reference",
+        "content_sha256"
+      ],
+      "title": "PageObservation",
+      "type": "object"
+    },
+    "RequisitionIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "employer_id": {
+          "minLength": 1,
+          "title": "Employer Id",
+          "type": "string"
+        },
+        "issuer": {
+          "minLength": 1,
+          "title": "Issuer",
+          "type": "string"
+        },
+        "requisition_id": {
+          "minLength": 1,
+          "title": "Requisition Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "employer_id",
+        "issuer",
+        "requisition_id"
+      ],
+      "title": "RequisitionIdentity",
+      "type": "object"
+    },
+    "ResolutionState": {
+      "enum": [
+        "UNRESOLVED",
+        "BOARD_NATIVE_APPLICATION",
+        "VERIFIED_EMPLOYER_POSTING",
+        "VERIFIED_APPLICATION_DESTINATION",
+        "REDIRECT_REQUIRED",
+        "EXPIRED",
+        "LOGIN_REQUIRED"
+      ],
+      "title": "ResolutionState",
+      "type": "string"
+    },
+    "SourceObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country"
+        },
+        "jd_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Jd Refs",
+          "type": "array"
+        },
+        "job_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Url"
+        },
+        "job_url_direct": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Job Url Direct"
+        },
+        "observation_id": {
+          "minLength": 1,
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "opportunity_id": {
+          "minLength": 1,
+          "title": "Opportunity Id",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Id"
+        },
+        "schema_version": {
+          "const": "gce-next/v1",
+          "default": "gce-next/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source_url": {
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "observation_id",
+        "opportunity_id",
+        "source_url",
+        "provider",
+        "observed_at"
+      ],
+      "title": "SourceObservation",
+      "type": "object"
+    }
+  },
+  "$id": "urn:gce:destination:v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apply_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Apply Url"
+    },
+    "candidates": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "checked_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checked At"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PageObservation"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "evidence_digest": {
+      "default": "",
+      "title": "Evidence Digest",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expires At"
+    },
+    "identity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RequisitionIdentity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "jd_refs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Jd Refs",
+      "type": "array"
+    },
+    "observation": {
+      "$ref": "#/$defs/SourceObservation"
+    },
+    "posting_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Posting Url"
+    },
+    "reason_code": {
+      "minLength": 1,
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "revision": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "gce-destination/v2",
+      "default": "gce-destination/v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/ResolutionState",
+      "default": "UNRESOLVED"
+    }
+  },
+  "required": [
+    "observation",
+    "source_url",
+    "reason_code"
+  ],
+  "title": "ResolutionResult",
+  "type": "object"
+}

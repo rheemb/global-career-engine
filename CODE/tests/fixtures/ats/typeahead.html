@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock ATS — Typeahead commit</title></head>
+<body>
+<h1>Job Application — Phone</h1>
+<form id="app" action="#" method="post" onsubmit="return false;" novalidate>
+  <fieldset>
+    <legend>Contact</legend>
+    <div id="cc-wrap" class="ta">
+      <label for="cc">Country / Territory Phone Code*</label>
+      <input id="cc" name="cc" placeholder="Search" autocomplete="off" aria-describedby="cc-err">
+      <ul id="cc-list" role="listbox" hidden>
+        <li role="option">United States of America (+1)</li>
+        <li role="option">Afghanistan (+93)</li>
+        <li role="option">Australia (+61)</li>
+      </ul>
+      <span id="cc-err" class="err" hidden>Country / Territory Phone Code is required.</span>
+    </div>
+    <div id="how-wrap" class="ta">
+      <label for="how">How Did You Hear About Us?*</label>
+      <input id="how" name="how" placeholder="Search" autocomplete="off" aria-describedby="how-err">
+      <ul id="how-list" role="listbox" hidden>
+        <li role="option">Campus</li>
+        <li role="option">Career Fair/Event</li>
+        <li role="option">Contract Worker</li>
+        <li role="option">GE Aerospace Careers Website</li>
+        <li role="option">Job Board</li>
+        <li role="option">Newspaper/Print Media</li>
+        <li role="option">Recruiter/Sourcing</li>
+        <li role="option">Social Referral</li>
+      </ul>
+      <span id="how-err" class="err" hidden>How Did You Hear About Us? is required.</span>
+    </div>
+    <div>
+      <label for="phone">Phone Number*</label>
+      <input id="phone" name="phone" aria-describedby="phone-err">
+      <span id="phone-err" class="err" hidden>Phone Number is required.</span>
+    </div>
+    <!-- Unlabeled controls whose question lives in a preceding heading
+         (Ashby/Lever-style custom questions): the collector must pick the
+         context up, or the engine sees an empty question. Deliberately OUTSIDE
+         the fieldset so the no-legend fallback path is exercised. -->
+  </fieldset>
+  <div id="q-located">
+    <h4>Are you located in Argentina, Colombia, or the Dominican Republic?</h4>
+    <input id="located" name="located" placeholder="Start typing..." autocomplete="off">
+  </div>  <div id="q-english">
+    <h4>Is your English level at least intermediate?</h4>
+    <label><input type="radio" id="eng-yes" name="eng" value="yes"> Yes</label>
+    <label><input type="radio" id="eng-no" name="eng" value="no"> No</label>
+  </div>
+  <!-- Ashby-style custom checkbox: the native input is display:none and the
+       widget is the styled label. The collector must still treat it as a
+       visible, contextual control, and answering must actuate the widget. -->
+  <div id="q-fintech">
+    <h4>Do you have previous experience within a Fintech environment?</h4>
+    <label class="fake-check"><input type="checkbox" id="fintech" name="fintech" style="display:none"><span class="box"></span> Yes</label>
+  </div>
+  <button id="continue" type="button">Continue</button>
+  <div id="alert" role="alert" hidden></div>
+</form>
+<script>
+// GE-style typeahead: typed text NEVER commits — blur clears the input.
+// Only clicking a dropdown option commits, by rendering a chip into the
+// wrapper. Clicking an option that is already chipped removes it (toggle),
+// so an answerer that re-clicks a committed chip destroys the answer.
+const lists = [...document.querySelectorAll('[role="listbox"]')];
+function closeAll(except) {
+  lists.forEach((l) => { if (l !== except) l.hidden = true; });
+}
+function wire(wrapId, listId, inputId) {
+  const wrap = document.getElementById(wrapId);
+  const list = document.getElementById(listId);
+  const input = document.getElementById(inputId);
+  const chips = [];
+  function render() {
+    wrap.querySelectorAll('.chip').forEach((c) => c.remove());
+    for (const t of chips) {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      const x = document.createElement('span');
+      x.className = 'chip-x';
+      x.setAttribute('aria-hidden', 'true');
+      x.textContent = '\u00d7';
+      const lab = document.createElement('span');
+      lab.className = 'chip-label';
+      lab.textContent = t;
+      chip.appendChild(x);
+      chip.appendChild(lab);
+      wrap.insertBefore(chip, input);
+    }
+  }
+  function open() { closeAll(list); list.hidden = false; }
+  input.addEventListener('focus', open);
+  input.addEventListener('click', open);
+  input.addEventListener('blur', () => {
+    input.value = '';
+    list.hidden = true;
+  });
+  list.querySelectorAll('[role="option"]').forEach((o) => {
+    o.addEventListener('mousedown', (e) => {
+      e.preventDefault(); // beat the input blur
+      const t = (o.textContent || '').trim();
+      const i = chips.indexOf(t);
+      if (i >= 0) chips.splice(i, 1);
+      else chips.push(t);
+      input.value = '';
+      render();
+      list.hidden = true;
+    });
+  });
+}
+wire('cc-wrap', 'cc-list', 'cc');
+wire('how-wrap', 'how-list', 'how');
+
+document.getElementById('continue').addEventListener('click', () => {
+  const checks = [
+    ['cc', 'cc-err', 'Country / Territory Phone Code'],
+    ['how', 'how-err', 'How Did You Hear About Us?'],
+    ['phone', 'phone-err', 'Phone Number'],
+  ];
+  const msgs = [];
+  const fintech = document.getElementById('fintech');
+  if (fintech && !fintech.checked) {
+    fintech.setAttribute('aria-invalid', 'true');
+    msgs.push('Do you have previous experience within a Fintech environment? is required.');
+  } else if (fintech) {
+    fintech.removeAttribute('aria-invalid');
+  }
+  for (const [id, errId, label] of checks) {
+    const el = document.getElementById(id);
+    const wrap = el.closest('.ta');
+    const ok = wrap ? !!wrap.querySelector('.chip') : !!el.value.trim();
+    const err = document.getElementById(errId);
+    if (!ok) {
+      el.setAttribute('aria-invalid', 'true');
+      err.hidden = false;
+      msgs.push(label + ' is required.');
+    } else {
+      el.removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+  }
+  const alert = document.getElementById('alert');
+  if (msgs.length) {
+    alert.hidden = false;
+    alert.textContent = 'Please fix the errors below: ' + msgs.join(' ');
+  } else {
+    alert.hidden = true;
+    alert.textContent = '';
+  }
+});
+</script>
+</body>
+</html>

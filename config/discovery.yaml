@@ -1,0 +1,31 @@
+freshness:
+  default_days: 30
+  strict_days: 7
+
+run:
+  default_limit: 300
+  concurrency: 4
+  cache_enabled: true
+
+countries:
+  - canada
+  - ireland
+  - netherlands
+  - germany
+  - australia
+  # - belgium
+  - denmark
+
+sources:
+  enabled:
+    - job_boards
+    - search
+    - official_sources
+    - sponsor_lists
+
+exports:
+  companies_csv: outputs/companies/discovered_companies.csv
+  jobs_csv: outputs/jobs/discovered_jobs.csv
+  companies_json: outputs/json/discovered_companies.json
+  jobs_json: outputs/json/discovered_jobs.json
+  report_md: outputs/reports/discovery_report.md

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><title>Workday upload validation</title></head><body>
+<main><h1>My Experience</h1><form>
+<div data-automation-id="attachments-FileUpload">
+  <div data-automation-id="file-upload-item"><span data-automation-id="file-upload-item-name">approved.pdf</span><span data-automation-id="file-upload-successful">Complete</span></div>
+  <div role="alert"><span data-automation-id="file-upload-successful" role="alert">approved.pdf successfully uploaded</span></div>
+</div>
+<div data-automation-id="ariaLive"><div data-automation-id="ariaLiveMessage" role="alert">approved.pdf successfully uploaded</div></div>
+<div id="extra"></div>
+<button type="button">Save and Continue</button>
+</form></main>
+<script>
+const mode = new URLSearchParams(location.search).get('mode');
+if (mode === 'error') document.getElementById('extra').innerHTML = '<div role="alert">A required employment date is missing</div><input aria-label="Required date" aria-invalid="true">';
+if (mode === 'mixed') document.querySelector('[data-automation-id="attachments-FileUpload"] > [role="alert"]').insertAdjacentHTML('beforeend', '<span class="error">Another attachment failed</span>');
+if (mode === 'unowned') document.getElementById('extra').innerHTML = '<div role="alert" data-automation-id="file-upload-successful">Unowned successfully uploaded message</div>';
+if (mode === 'unverified') document.querySelector('[data-automation-id="file-upload-item"] [data-automation-id="file-upload-successful"]').remove();
+</script>
+</body></html>

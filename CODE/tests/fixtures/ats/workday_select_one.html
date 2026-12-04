@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock ATS — Workday select-one</title>
+<style>
+  body { font-family: sans-serif; }
+  .row { margin: 14px 0; max-width: 420px; }
+  .err { color: #b00020; display: block; }
+  /* The leftover popup renders beside (not over) the inputs but vertically
+     overlaps the rows below it — the live Allstate shadowing geometry. */
+  #cc-list { position: absolute; left: 440px; top: 0; width: 280px;
+             background: #fff; border: 1px solid #888; margin: 0; padding: 4px;
+             list-style: none; z-index: 5; }
+  #cc-wrap { position: relative; }
+  #hh-list { background: #fff; border: 1px solid #888; margin: 4px 0 0 0;
+             padding: 4px; list-style: none; max-width: 420px; }
+</style></head>
+<body>
+<h1>Job Application — Contact</h1>
+<form id="app" action="#" method="post" onsubmit="return false;" novalidate>
+  <div id="cc-wrap" class="row">
+    <label for="cc">Country Phone Code*</label>
+    <input id="cc" name="cc" autocomplete="off" aria-controls="cc-list">
+    <!-- Leftover popup from a previous control: open on load and it ignores
+         Escape, mimicking the live tenant where a neighbour's country list
+         shadowed the Phone Number textbox scan. -->
+    <ul id="cc-list" role="listbox" aria-label="Country Phone Code">
+      <li role="option">United States of America (+1)</li>
+      <li role="option">Afghanistan (+93)</li>
+      <li role="option">Andorra (+376)</li>
+      <li role="option">Australia (+61)</li>
+      <li role="option">Belgium (+32)</li>
+    </ul>
+    <span id="cc-err" class="err" hidden>Country Phone Code is required.</span>
+  </div>
+  <div id="hh-wrap" class="row">
+    <label for="how">How Did You Hear About Us?*</label>
+    <input id="how" name="how" autocomplete="off" aria-controls="hh-list" aria-expanded="false">
+    <ul id="hh-list" role="listbox" hidden>
+      <li role="option" aria-selected="false">LinkedIn</li>
+    </ul>
+    <span id="how-err" class="err" hidden>How Did You Hear About Us? is required.</span>
+  </div>
+  <div class="row">
+    <label for="phone">Phone Number*</label>
+    <input id="phone" name="phone" autocomplete="off">
+    <span id="phone-err" class="err" hidden>Phone Number is required.</span>
+  </div>
+  <button id="continue" type="button">Continue</button>
+  <div id="alert" role="alert" hidden></div>
+</form>
+<script>
+// Workday-style select-one: the offered option is visible as soon as the
+// popup opens and typing NEVER filters or commits — an input event closes the
+// popup (live Allstate: the fill('')+type dance left zero clickable rows and
+// the field died option_not_found). Only clicking the option commits; the
+// committed option keeps aria-selected="true" when the popup reopens.
+const ccList = document.getElementById('cc-list');
+ccList.hidden = false;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') e.stopImmediatePropagation(); // leftover popup ignores Escape
+}, true);
+
+const how = document.getElementById('how');
+const hhList = document.getElementById('hh-list');
+const hhOption = hhList.querySelector('[role="option"]');
+function openHow() { hhList.hidden = false; how.setAttribute('aria-expanded', 'true'); }
+function closeHow() { hhList.hidden = true; how.setAttribute('aria-expanded', 'false'); }
+how.addEventListener('focus', openHow);
+how.addEventListener('click', openHow);
+how.addEventListener('input', closeHow); // typed text never commits a select-one
+hhOption.addEventListener('mousedown', (e) => {
+  e.preventDefault(); // beat the input blur
+  how.value = (hhOption.textContent || '').trim();
+  hhOption.setAttribute('aria-selected', 'true');
+  closeHow();
+});
+
+document.getElementById('continue').addEventListener('click', () => {
+  const checks = [
+    ['how', 'how-err', 'How Did You Hear About Us?'],
+    ['phone', 'phone-err', 'Phone Number'],
+  ];
+  const msgs = [];
+  for (const [id, errId, label] of checks) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    if (!el.value.trim()) {
+      el.setAttribute('aria-invalid', 'true');
+      err.hidden = false;
+      msgs.push(label + ' is required.');
+    } else {
+      el.removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+  }
+  const alert = document.getElementById('alert');
+  if (msgs.length) {
+    alert.hidden = false;
+    alert.textContent = 'Please fix the errors below: ' + msgs.join(' ');
+  } else {
+    alert.hidden = true;
+    alert.textContent = '';
+  }
+});
+</script>
+</body>
+</html>

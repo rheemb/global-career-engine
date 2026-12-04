@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic application</title>
+<main>
+  <h1>Apply for this job</h1>
+  <form id="application-form" method="post" action="/synthetic/req-101/apply" enctype="multipart/form-data">
+    <label>Full name <input name="name" required></label>
+    <label>Resume <input name="resume" type="file" required accept=".pdf"></label>
+    <label>Why this role? <textarea name="motivation" required></textarea></label>
+    <fieldset>
+      <legend>Work preference</legend>
+      <label><input type="radio" name="preference" value="remote" required> Remote</label>
+      <label><input type="radio" name="preference" value="office"> Office</label>
+    </fieldset>
+    <label>Preferred schedule
+      <select name="schedule" required>
+        <option value="">Choose one</option>
+        <option value="morning">Morning</option>
+        <option value="evening">Evening</option>
+      </select>
+    </label>
+    <label id="zone" hidden>Time zone <input name="zone" required disabled></label>
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const fixture = new URL(location.href).searchParams.get('fixture');
+  const schedule = form.elements.schedule;
+  form.elements.preference.forEach(input => input.addEventListener('change', () => {
+    const hidden = form.elements.preference.value !== 'remote';
+    if (fixture === 'cards') return;
+    document.querySelector('#zone').hidden = hidden;
+    form.elements.zone.disabled = hidden;
+  }));
+  schedule.addEventListener('change', () => {
+    if (fixture === 'stale-options') schedule.options[1].text = 'Late morning';
+    if (fixture === 'validation') schedule.setCustomValidity('This shift has closed');
+  });
+  form.elements.resume.addEventListener('change', event => {
+    if (fixture === 'upload-failure') event.target.value = '';
+    if (fixture === 'upload-replaced') {
+      const changed = new DataTransfer();
+      changed.items.add(new File(['%PDF-1.4 substituted'], event.target.files[0].name, {type: 'application/pdf'}));
+      event.target.files = changed.files;
+    }
+  });
+  if (fixture === 'cards') {
+    const entries = [
+      ['Why this role?', [form.elements.motivation], 'motivation'],
+      ['Work preference', [...form.elements.preference].map(input => input.closest('label')), 'preference'],
+      ['Preferred schedule', [schedule], 'schedule'],
+    ];
+    for (const [question, contents, suffix] of entries) {
+      const card = document.createElement('li');
+      card.className = 'application-question';
+      card.innerHTML = '<div class="application-label"><div class="text"></div></div><div class="application-field"></div>';
+      card.querySelector('.text').textContent = question;
+      const wrapper = contents[0].closest('fieldset') || contents[0].closest('label');
+      wrapper.before(card);
+      const nativeNodes = contents.flatMap(node => node.matches('textarea, select, input') ? [node] : [...node.querySelectorAll('input')]);
+      card.querySelector('.application-field').append(...contents);
+      wrapper.remove();
+      for (const node of nativeNodes) node.name = `cards[${suffix}][field0]`;
+      if (suffix === 'preference') {
+        for (const node of nativeNodes) node.addEventListener('change', () => {
+          const hidden = !nativeNodes.some(item => item.checked && item.value === 'remote');
+          document.querySelector('#zone').hidden = hidden;
+          form.elements.zone.disabled = hidden;
+        });
+      }
+    }
+  }
+  if (fixture === 'legal-consent') {
+    form.insertAdjacentHTML('afterbegin', '<label>I authorize processing of my personal data <input required type="checkbox" name="privacy"></label>');
+  }
+  if (fixture === 'replay' || fixture === 'replay-new-catalog') {
+    form.elements.motivation.closest('label').remove();
+    form.querySelector('fieldset').remove();
+    form.elements.zone.closest('label').remove();
+    const other = schedule.closest('label').cloneNode(true);
+    other.querySelector('select').name = 'otherSchedule';
+    schedule.closest('label').after(other);
+    if (fixture === 'replay-new-catalog') schedule.options[1].value = 'morning-revised';
+  }
+  if (fixture === 'workflow' || fixture === 'worker') {
+    form.elements.motivation.closest('label').remove();
+    form.elements.zone.closest('label').remove();
+    form.querySelector('fieldset').remove();
+    if (fixture === 'workflow') schedule.closest('label').remove();
+    if (fixture === 'worker') {
+      document.cookie = 'syntheticSession=worker';
+      localStorage.setItem('syntheticSession', 'worker');
+    }
+  }
+  if (fixture === 'transient-frame') {
+    document.cookie = 'syntheticTransient=retained';
+    localStorage.setItem('syntheticTransient', 'retained');
+    parent.postMessage('synthetic-frame-ready', 'https://brief-frame.fixture.invalid');
+  }
+  if (fixture === 'state-injection' &&
+      (document.cookie.includes('syntheticImported=') || localStorage.getItem('syntheticImported'))) {
+    form.elements.name.value = 'unexpected synthetic state import';
+  }
+  if (fixture === 'consent') {
+    form.insertAdjacentHTML('afterbegin', '<fieldset><legend>Electronic signature</legend><label>Name <input required name="signatureName"></label></fieldset>');
+  }
+  if (fixture === 'unsupported') {
+    form.insertAdjacentHTML('afterbegin', '<label>Availability date <input type="date" name="start" required></label>');
+  }
+  if (fixture === 'save') {
+    form.insertAdjacentHTML('beforeend', '<button type="button">Save draft</button>');
+  }
+  if (fixture === 'foreign-action') form.action = '/other-board/req-101/apply';
+  if (fixture === 'length-limit') form.elements.motivation.maxLength = 5;
+  if (fixture === 'replacement') {
+    form.elements.name.addEventListener('input', event => event.target.replaceWith(event.target.cloneNode()));
+  }
+  if (fixture === 'deny-write') {
+    form.elements.name.addEventListener('input', () => void fetch('/synthetic/req-101/apply?fixture=deny-write-probe', {method: 'POST'})
+      .then(() => form.elements.name.value = 'unexpected network write', () => {}));
+  }
+</script>
+</html>

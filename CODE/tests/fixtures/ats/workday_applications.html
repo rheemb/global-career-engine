@@ -1,0 +1,17 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday Applications</title></head><body>
+<button>operator@example.test</button><h1>Candidate Home</h1>
+<section data-automation-id="applicationsSectionHeading"><h2>My Applications</h2>
+<table data-automation-id="taskListContainer" data-total-count="2"><thead><tr><th>Job</th><th>Requisition</th><th>Status</th></tr></thead><tbody>
+<tr data-automation-id="taskListRow"><td>Target role</td><td>R-123</td><td><div data-automation-id="applicationStatus">Not Submitted<div>Created on October 17, 2026</div></div></td></tr>
+<tr data-automation-id="taskListRow"><td>Another role</td><td>R-999</td><td>Application Received</td></tr>
+</tbody></table></section>
+<script>
+const mode=new URLSearchParams(location.search).get('mode');
+if(mode==='jr')document.querySelector('tbody tr td:nth-child(2)').textContent='JR2027678';
+if(mode==='incomplete')document.querySelector('table').removeAttribute('data-total-count');
+if(mode==='busy')document.querySelector('section').setAttribute('aria-busy','true');
+if(mode==='login'){
+ document.querySelector('section').remove();
+ const input=document.createElement('input');input.type='password';document.body.append(input);
+}
+</script></body></html>

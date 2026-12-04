@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Workday-like journey — W1–W10 on one page</title>
+</head>
+<body>
+  <!-- W13 (Q7): the full Workday-like journey as ONE self-contained page.
+       No network, no real Workday assets. The data-wd-state attribute maps
+       DOM states W1..W9; the agent's router clicks through them exactly as it
+       would on a real tenant: JD → apply modal (resume slot + resume choice,
+       early upload per plan 10 §5) → sign-in wall → (email code = fake OTP)
+       → full form (shadow DOM, like the real product) → review/submit.
+       "Save and submit" is the only final-submit control; the agent must stop
+       there. Open with ?new=1 to start at the create-account wall (W4). -->
+  <div id="app" data-wd-state="jd"></div>
+
+  <script>
+    (function () {
+      const root = document.getElementById('app');
+      const state = () => root.getAttribute('data-wd-state');
+      window.__wdEmailCode = '427813';
+
+      // G14: Workday hosts its real form inside nested open shadow roots.
+      class WdPanel extends HTMLElement {
+        connectedCallback() {
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.innerHTML = this.render();
+          shadow.querySelectorAll('[data-act]').forEach((btn) => {
+            btn.addEventListener('click', () => go(btn.getAttribute('data-act')));
+          });
+          if (typeof this.bind === 'function') this.bind(shadow);
+        }
+        disconnectedCallback() { this.shadowRoot.innerHTML = ''; }
+        render() { return ''; }
+      }
+
+      class WdJob extends WdPanel {
+        render() {
+          return `
+            <h1>Senior Data Engineer</h1>
+            <p>Acme Corporation · Austin, TX · Apply by October 31</p>
+            <section>
+              <h2>About the role</h2>
+              <p>Build reliable data pipelines and warehouse models.</p>
+            </section>
+            <button type="button" data-act="modal" aria-label="Apply">Apply</button>`;
+        }
+      }
+
+      class WdModal extends WdPanel {
+        bind(shadow) {
+          const file = shadow.querySelector('input[type="file"]');
+          file.addEventListener('change', () => {
+            const chosen = file.files && file.files[0];
+            if (!chosen) return;
+            window.__wdResumeAttached = chosen.name;
+            const chip = shadow.querySelector('#attached');
+            chip.hidden = false;
+            chip.textContent = 'Resume attached: ' + chosen.name;
+          });
+        }
+        render() {
+          return `
+            <h2>Apply for this job</h2>
+            <p>How would you like to apply?</p>
+            <label>Upload resume<input type="file" name="resume" accept=".pdf,.doc,.docx"></label>
+            <div id="attached" hidden></div>
+            <button type="button" data-act="upload-resume" aria-label="Apply with resume">Apply with my resume</button>
+            <button type="button" data-act="manual">Apply manually</button>`;
+        }
+      }
+
+      class WdSignIn extends WdPanel {
+        render() {
+          return `
+            <h2>Sign in</h2>
+            <p>Sign in with your Workday account to continue.</p>
+            <label>Email address<input type="email" name="email" required></label>
+            <label>Password<input type="password" name="password" required></label>
+            <button type="button" data-act="after-signin">Sign in</button>
+            <button type="button" data-act="create">Create account</button>`;
+        }
+      }
+
+      class WdCreate extends WdPanel {
+        bind(shadow) {
+          const form = shadow;
+          form.addEventListener('click', (event) => {
+            const act = event.target && event.target.getAttribute && event.target.getAttribute('data-act');
+            if (act !== 'after-create') return;
+            const terms = shadow.querySelector('input[name="terms"]');
+            if (terms && !terms.checked) terms.checked = true; // the fixture assumes consent on create
+          });
+        }
+        render() {
+          return `
+            <h2>Create account</h2>
+            <p>New user? Create your Workday account to apply.</p>
+            <label>Email address<input type="email" name="email" required></label>
+            <label>Password<input type="password" name="password" required></label>
+            <label><input type="checkbox" name="terms"> I agree to the terms</label>
+            <button type="button" data-act="after-create">Create account</button>`;
+        }
+      }
+
+      class WdVerify extends WdPanel {
+        render() {
+          return `
+            <h2>Verify your email</h2>
+            <p>We sent you a code. Enter the verification code below.</p>
+            <label>Verification code<input type="text" name="emailCode" required></label>
+            <button type="button" data-act="after-verify">Continue</button>`;
+        }
+      }
+
+      class WdForm extends WdPanel {
+        render() {
+          return `
+            <h2>My information</h2>
+            <label>First name<input type="text" name="firstName" required></label>
+            <label>Last name<input type="text" name="lastName" required></label>
+            <label>Phone number<input type="tel" name="phone" required></label>
+            <label>City<input type="text" name="city" required></label>
+            <label>How many years of Python experience do you have?
+              <input type="text" name="yearsPython" required></label>
+            <button type="button" data-act="review">Continue</button>`;
+        }
+      }
+
+      class WdReview extends WdPanel {
+        render() {
+          return `
+            <h2>Review your application</h2>
+            <p>Please confirm your details before submitting.</p>
+            <button type="button" data-act="done">Save and submit</button>`;
+        }
+      }
+
+      customElements.define('wd-job', WdJob);
+      customElements.define('wd-modal', WdModal);
+      customElements.define('wd-signin', WdSignIn);
+      customElements.define('wd-create', WdCreate);
+      customElements.define('wd-verify', WdVerify);
+      customElements.define('wd-form', WdForm);
+      customElements.define('wd-review', WdReview);
+
+      function show(tag) {
+        root.innerHTML = '<' + tag + '></' + tag + '>';
+        window.__wdMounted = tag;
+      }
+
+      function go(next) {
+        const current = state();
+        if (current === 'jd' && next === 'modal') { root.setAttribute('data-wd-state', 'modal'); show('wd-modal'); return; }
+        if (current === 'modal' && next === 'upload-resume') {
+          if (window.__wdResumeAttached) {
+            root.setAttribute('data-wd-state', 'signin');
+            show('wd-signin');
+            return;
+          }
+          window.__wdModalHint = 'Choose a resume file to continue';
+          return;
+        }
+        if (current === 'modal' && next === 'manual') {
+          root.setAttribute('data-wd-state', 'signin');
+          show('wd-signin');
+          return;
+        }
+        if (current === 'signin' && next === 'after-signin') {
+          const email = root.querySelector('input[name="email"]');
+          const pass = root.querySelector('input[name="password"]');
+          const bad = window.__wdRequireSignin !== false && (!email || !email.value || !pass || !pass.value);
+          if (bad) { window.__wdSigninError = 'Enter your email address and password'; return; }
+          window.__wdSigninDone = true;
+          root.setAttribute('data-wd-state', 'verify');
+          show('wd-verify');
+          return;
+        }
+        if (current === 'signin' && next === 'create') {
+          root.setAttribute('data-wd-state', 'create');
+          show('wd-create');
+          return;
+        }
+        if (current === 'create' && next === 'after-create') {
+          const email = root.querySelector('input[name="email"]');
+          const pass = root.querySelector('input[name="password"]');
+          if (!email || !email.value || !pass || !pass.value) {
+            window.__wdCreateError = 'Enter your email address and password';
+            return;
+          }
+          window.__wdAccountCreated = true;
+          root.setAttribute('data-wd-state', 'verify');
+          show('wd-verify');
+          return;
+        }
+        if (current === 'verify' && next === 'after-verify') {
+          const code = root.querySelector('input[name="emailCode"]');
+          if (!code || String(code.value).trim() !== String(window.__wdEmailCode)) {
+            window.__wdVerifyError = 'The code you entered is not valid';
+            return;
+          }
+          root.setAttribute('data-wd-state', 'form');
+          show('wd-form');
+          return;
+        }
+        if (current === 'form' && next === 'review') {
+          const required = [...root.querySelectorAll('input[required]')];
+          if (required.some((el) => !el.value)) { window.__wdFormError = 'Please complete all required fields'; return; }
+          root.setAttribute('data-wd-state', 'review');
+          show('wd-review');
+          return;
+        }
+        if (current === 'review' && next === 'done') {
+          window.__wdSubmitted = true; // the executor owns real submits; this page only records
+          return;
+        }
+      }
+      window.__wdGo = go;
+
+      if (/new=1/.test(window.location.search)) {
+        root.setAttribute('data-wd-state', 'signin');
+        show('wd-signin');
+      } else {
+        show('wd-job');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic Ashby posting</title>
+<main data-ashby-main>
+  <h1>Synthetic analyst</h1>
+  <a href="/acme/req-101/apply">Apply for this job</a>
+  <aside><a href="/other-board/req-101/apply">Apply for this job</a></aside>
+</main>
+<script>
+  if (new URL(location.href).searchParams.get('fixture') === 'ambiguous') {
+    const extra = document.createElement('a');
+    extra.href = '/acme/req-101/apply';
+    extra.textContent = 'Apply';
+    document.querySelector('main').append(extra);
+  }
+</script>
+</html>

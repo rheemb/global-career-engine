@@ -1,0 +1,44 @@
+{
+  "search_metadata": {
+    "id": "4f6a8c0e1b2d3f4a5e6b7c8d9e0f1a2b",
+    "status": "Success",
+    "created_at": "2026-10-01 10:04:12 UTC",
+    "total_time_taken": 1.82
+  },
+  "search_parameters": {
+    "engine": "google_jobs",
+    "q": "data engineer",
+    "location": "Boston, MA",
+    "hl": "en",
+    "gl": "us",
+    "google_domain": "google.com"
+  },
+  "jobs_results": [
+    {
+      "title": "Senior Data Engineer",
+      "company_name": "Amgen",
+      "location": "Boston, MA",
+      "via": "via LinkedIn",
+      "date": "4 days ago",
+      "share_link": "https://www.google.com/search?q=Senior+Data+Engineer+Amgen+Boston",
+      "related_links": [
+        {"title": "Amgen Jobs", "link": "https://careers.amgen.com/"}
+      ],
+      "apply_options": [
+        {"title": "Apply on LinkedIn", "link": "https://www.linkedin.com/jobs/view/4472630886"},
+        {"title": "Apply on Company Site", "link": "https://amgen.wd1.myworkdayjobs.com/External/job/Boston/Senior-Data-Engineer_R-2029478"}
+      ],
+      "thumbnail": "https://example.com/thumb1.png"
+    },
+    {
+      "title": "Data Engineer II",
+      "company_name": "Acme Corp",
+      "location": "Remote - United States",
+      "via": "via Google",
+      "date": "1 day ago",
+      "share_link": "https://www.google.com/search?q=Data+Engineer+II+Acme+Corp",
+      "apply_options": []
+    }
+  ],
+  "jobs_results_count": 2
+}

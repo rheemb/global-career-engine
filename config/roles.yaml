@@ -1,0 +1,20 @@
+roles:
+  keywords:
+    - data engineer
+    - analytics engineer
+    # - data analyst
+    - machine learning engineer
+    # - ai engineer
+    # - cloud data engineer
+    - databricks engineer
+    - python data engineer
+    # - business intelligence engineer
+    # - etl developer
+    # - data platform engineer
+
+exclude_keywords:
+  - intern
+  - internship
+  - volunteer
+  - campus
+  - new grad

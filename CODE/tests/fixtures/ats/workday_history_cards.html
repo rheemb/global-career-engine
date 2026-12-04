@@ -1,0 +1,162 @@
+<!doctype html><html data-ats="workday-fixture"><head><meta charset="utf-8"><title>Workday History Cards</title>
+<style>#popup{position:absolute;background:#fff;border:1px solid #888;display:none}#popup div{padding:2px 6px}</style>
+</head>
+<body><main><h2>My Experience</h2><form onsubmit="return false">
+<section id="work" data-automation-id="workExperienceSection"><h4>Work Experience</h4><div id="work-cards"></div><button type="button" id="work-add">Add</button></section>
+<section id="edu"><h4>Education</h4><div id="edu-cards"></div><button type="button" id="edu-add">Add</button></section>
+</form>
+<div id="popup" role="listbox"></div>
+<script>
+const SCHOOLS = ['Penn State University', 'Pennsylvania State University'];
+const FIELDS = ['Mechanical Engineering', 'Mechanical Engineering Technology', 'Electrical Engineering'];
+const DEGREES = ['Bachelor of Science', 'Master of Science', 'Associate of Arts'];
+const seed = new URLSearchParams(location.search).get('seed') || '';
+const popup = document.getElementById('popup');
+let counter = 20;
+function showPopup(items, onPick) {
+  popup.innerHTML = '';
+  for (const label of items) {
+    const option = document.createElement('div');
+    option.setAttribute('role', 'option');
+    option.textContent = label;
+    option.onclick = () => { onPick(label); popup.style.display = 'none'; };
+    popup.appendChild(option);
+  }
+  popup.style.display = items.length ? 'block' : 'none';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') popup.style.display = 'none'; });
+function typeahead(input, catalog) {
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    showPopup(q ? catalog.filter((c) => c.toLowerCase().includes(q)) : [], (label) => { input.value = label; });
+  });
+}
+function employmentCard(n, v) {
+  const d = document.createElement('div');
+  d.innerHTML = `<h5>Work Experience</h5>
+    <label>Company*<input id="workExperience-${n}--companyName" required value="${v.employer || ''}"></label>
+    <label>Job Title*<input id="workExperience-${n}--jobTitle" required value="${v.title || ''}"></label>
+    <label>Location<input id="workExperience-${n}--location" value="${v.location || ''}"></label>
+    <label><input type="checkbox" id="workExperience-${n}--currentlyWorkHere"> I currently work here</label>
+    <fieldset><legend>From*</legend><input id="workExperience-${n}--startDate-dateSectionMonth-input" aria-label="Month" value="${v.sm || ''}"><input id="workExperience-${n}--startDate-dateSectionYear-input" aria-label="Year" value="${v.sy || ''}"></fieldset>
+    <fieldset><legend>To</legend><input id="workExperience-${n}--endDate-dateSectionMonth-input" aria-label="Month" value="${v.em || ''}"><input id="workExperience-${n}--endDate-dateSectionYear-input" aria-label="Year" value="${v.ey || ''}"></fieldset>
+    <label>Role Description<textarea id="workExperience-${n}--roleDescription"></textarea></label>`;
+  if (seed === 'live-copy' || seed === 'live-repair') {
+    d.querySelector('h5').textContent = 'Work Experience ' + n;
+    d.querySelector('textarea').value = v.summary || '';
+    d.addEventListener('input', () => { d.dataset.touched = 'yes'; });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    const unowned = location.search.includes('unowned-delete');
+    remove.textContent = unowned ? 'Delete' : 'Remove Work Experience';
+    remove.onclick = () => { if (!unowned) d.remove(); else document.body.dataset.neighborDeleted = 'yes'; };
+    if (unowned) {
+      const attachment = document.createElement('div');
+      attachment.appendChild(remove);
+      d.appendChild(attachment);
+    } else {
+      d.appendChild(remove);
+    }
+  }
+  return d;
+}
+function educationCard(n, v) {
+  const d = document.createElement('div');
+  d.innerHTML = `<h5>Education</h5>
+    <label>School or University*<input id="education-${n}--schoolName" required value="${v.institution || ''}"></label>
+    <button type="button" id="education-${n}--degree" aria-haspopup="listbox" aria-label="Degree*">Select One</button>
+    <label>Field of Study<input id="education-${n}--fieldOfStudy" placeholder="Search"></label>
+    <label>Overall Result (GPA)<input id="education-${n}--gradeAverage"></label>
+    <fieldset><legend>From</legend><input id="education-${n}--startDate-dateSectionMonth-input" aria-label="Month"><input id="education-${n}--startDate-dateSectionYear-input" aria-label="Year"></fieldset>
+    <fieldset><legend>To</legend><input id="education-${n}--endDate-dateSectionMonth-input" aria-label="Month"><input id="education-${n}--endDate-dateSectionYear-input" aria-label="Year"></fieldset>`;
+  typeahead(d.querySelector(`[id="education-${n}--schoolName"]`), SCHOOLS);
+  typeahead(d.querySelector(`[id="education-${n}--fieldOfStudy"]`), FIELDS);
+  const degree = d.querySelector(`[id="education-${n}--degree"]`);
+  degree.addEventListener('click', () => showPopup(DEGREES, (label) => { degree.textContent = label; }));
+  return d;
+}
+const WORK_SEEDS = {
+  matched: [[12, { employer: 'Acme Corp', title: 'Engineer', location: 'Remote', sm: '01', sy: '2019', em: '06', ey: '2021' }],
+            [3, { employer: 'Globex', title: 'Analyst', sm: '03', sy: '2015', em: '12', ey: '2018' }]],
+  'live-repair': Array.from({length: 18}, (_, copy) => {
+    const role = Math.floor(copy / 3) + 1;
+    return [80 + copy, {employer: 'Synthetic Company ' + role, title: 'Test Engineer ' + role,
+      summary: 'Synthetic description ' + role, sm: '01', sy: '2020', em: '02', ey: '2021'}];
+  }),
+  'live-copy': [40, 41, 42].map(n => [n, {employer: 'Synthetic Company', title: 'Test Engineer',
+                  sm: '01', sy: '2020', em: '02', ey: '2021'}]),
+  duplicate: [[12, { employer: 'Acme Corp', title: 'Engineer', sm: '01', sy: '2019' }],
+              [13, { employer: 'Acme Corp', title: 'Engineer', sm: '01', sy: '2019' }]],
+};
+const EDU_SEEDS = {
+  'unmatched-edu': [[16, { institution: 'Pennsylvania State University' }]],
+};
+for (const [n, v] of (seed === 'matched-with-blank' ? [...WORK_SEEDS.matched, [21, {}]] : (seed === 'matched-loading' ? WORK_SEEDS.matched : (WORK_SEEDS[seed] || [])))) document.getElementById('work-cards').appendChild(employmentCard(n, v));
+for (const [n, v] of EDU_SEEDS[seed] || []) document.getElementById('edu-cards').appendChild(educationCard(n, v));
+if (seed === 'matched-loading') document.getElementById('work').setAttribute('aria-busy', 'true');
+// Delayed rendering: the new card appears only after a short render delay.
+document.getElementById('work-add').onclick = () => setTimeout(() => document.getElementById('work-cards').appendChild(employmentCard(counter++, {})), 300);
+document.getElementById('edu-add').onclick = () => setTimeout(() => document.getElementById('edu-cards').appendChild(educationCard(counter++, {})), 300);
+if (seed === 'live-repair') {
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.setAttribute('data-automation-id', 'pageFooterNextButton');
+  save.textContent = 'Save and Continue';
+  save.onclick = () => {
+    const records = [...document.querySelectorAll('#work-cards > div[data-touched="yes"]')];
+    if (location.search.includes('drop')) records.pop();
+    const content = records.map((card, index) => {
+      const read = suffix => card.querySelector('[id$="--' + suffix + '"]').value;
+      return '<h4>Work Experience ' + (index + 1) + '</h4><p>Company</p><p>' + read('companyName')
+        + '</p><p>Job Title</p><p>' + read('jobTitle') + '</p><p>From</p><p>' + read('startDate-dateSectionMonth-input') + '/' + read('startDate-dateSectionYear-input')
+        + '</p><p>To</p><p>' + read('endDate-dateSectionMonth-input') + '/' + read('endDate-dateSectionYear-input') + '</p>'
+        + '<p>Role Description</p><p>' + read('roleDescription') + '</p>';
+    }).join('');
+    const saved = '<h2>Review</h2><h3>My Experience</h3><h4>Work Experience</h4>' + content
+      + '<h4>Education</h4><button type="button">Submit Application</button>';
+    localStorage.setItem('syntheticReview', saved);
+    document.querySelector('main').innerHTML = saved;
+  };
+  document.querySelector('form').appendChild(save);
+}
+if (seed === 'review-only') {
+  document.querySelector('main').innerHTML = localStorage.getItem('syntheticReview') || '<h2>Review</h2>';
+}
+// Opt-in synthetic server-draft analogue for save/reopen across tool processes.
+if (new URLSearchParams(location.search).has('persist')) {
+  const saved = JSON.parse(localStorage.getItem('historySaved') || 'null');
+  if (saved) {
+    for (const [kind, cards] of Object.entries(saved)) {
+      const container = document.getElementById(kind + '-cards');
+      container.replaceChildren();
+      for (const card of cards) {
+        const node = kind === 'work' ? employmentCard(card.n, {}) : educationCard(card.n, {});
+        container.appendChild(node);
+        counter = Math.max(counter, card.n + 1);
+        for (const field of card.fields) {
+          const el = document.getElementById(field.id);
+          if (el.tagName === 'BUTTON') el.textContent = field.text;
+          else { el.value = field.value; el.checked = field.checked; }
+        }
+      }
+    }
+  }
+  const save = document.createElement('button');
+  save.type = 'button'; save.textContent = 'Save and Continue';
+  save.onclick = () => {
+    const draft = {};
+    for (const kind of ['work', 'edu']) {
+      draft[kind] = [...document.getElementById(kind + '-cards').children].map(node => {
+        const fields = [...node.querySelectorAll('input, textarea, button')].map(el => ({
+          id: el.id, value: el.value, checked: el.checked, text: el.textContent
+        }));
+        return {n: Number(fields[0].id.match(/-(\d+)--/)[1]), fields};
+      });
+    }
+    localStorage.setItem('historySaved', JSON.stringify(draft));
+    document.querySelector('h2').textContent = 'Review Your Application';
+    save.remove();
+  };
+  document.querySelector('form').appendChild(save);
+}
+</script></main></body></html>

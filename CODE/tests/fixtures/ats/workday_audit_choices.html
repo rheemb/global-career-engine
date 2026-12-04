@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>Workday committed-choice audit</title></head><body>
+<main><h1>Review Your Application</h1><form onsubmit="return false">
+<label><input id="consent" type="checkbox" required>Application-specific permission</label>
+<fieldset><legend>Explicit choice</legend>
+<label><input type="radio" name="choice" value="yes" required>Yes</label>
+<label><input type="radio" name="choice" value="no" required>No</label></fieldset>
+<button type="button" onclick="document.getElementById('consent').checked=false">Reset permission</button>
+<button type="button" onclick="document.querySelectorAll('[name=choice]').forEach(r=>r.checked=false)">Reset choice</button>
+<button type="submit">Submit Application</button></form></main>
+</body></html>

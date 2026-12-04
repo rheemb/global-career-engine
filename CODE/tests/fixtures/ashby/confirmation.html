@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic Ashby result</title>
+<main data-ashby-main>
+  <section class="ashby-confirmation" data-ashby-confirmation>
+    <h1>Thanks for applying</h1>
+  </section>
+</main>
+<script>
+  if (new URL(location.href).searchParams.get('fixture') === 'marketing') {
+    const section = document.querySelector('section');
+    section.removeAttribute('class');
+    section.removeAttribute('data-ashby-confirmation');
+    section.querySelector('h1').textContent = 'Thank you for visiting';
+  }
+</script>
+</html>

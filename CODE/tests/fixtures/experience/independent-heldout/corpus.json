@@ -1,0 +1,794 @@
+{
+  "description": "Independent synthetic held-out expectations. The default seed is an eligible user-approved four-year professional Python experience scalar confirmed as of 2024-10-15, for US, Aurora Sample Systems, application-question purpose and test profile. Each baseline row has that exact scope. Numeric inputs request years through the field context when the wording omits a unit. The seed provides no history of tasks, Python versions, continuity, training, subdomains, qualifiers or exact employment dates. Current-only/mapping-only rows have no eligible candidate value. Older or ineligible values in special fixtures are seven-year unqualified scalar fallback traps. Scope changes use an explicitly constrained corresponding seed. Superseded rows replace four with two under the same scope. Elapsed rows use a past confirmed scalar without adding time. Fresh-process rows disable the optional classifier and use existing deterministic mappings and an approved meaning mapping for the unitless paraphrase. All other rows use the same deterministic resolver in isolation. Workday page-local replay and portal read-back require separate evidence.",
+  "cases": [
+    {
+      "id": "IH-001",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "What is your total professional experience with Python?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-002",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-003",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years have you used Python in paid employment?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-004",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Enter your years of professional experience using Python.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-005",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional experience do you have with Python?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-006",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of Python programming have you completed professionally?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-007",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Enter the number of years you have worked professionally with Python.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-008",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Please report the total years of your professional experience in Python.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-009",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "For how many years have you used Python in a professional capacity?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-010",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Provide your total professional Python experience in years.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-011",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of personal Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-012",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of academic Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-013",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "What is your combined professional and personal experience with Python in years?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-014",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of volunteer Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-015",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of classroom Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-016",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years have you spent using Python as a hobby?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-017",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Enter your years of non-professional Python experience.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-018",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional R experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-019",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Ruby experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-020",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years have you worked in your career?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-021",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How long have you used Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-022",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Years with Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-023",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "What is your Python experience?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-024",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Tell us about your experience in Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-025",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of Python experience do you have, if any?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-026",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "Which was the last year you used Python professionally?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-027",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years have passed since you last used Python at work?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-028",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "On what date did you first use Python professionally?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-029",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years did you work without using Python professionally?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-030",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of Python have you used outside paid work?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-031",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience do you have in the last 12 months?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-032",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many professional Python years have you accumulated since January 2025?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-033",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of Python experience did you have by December 31, 2020?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-034",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience did you gain this year?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-035",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many uninterrupted years of professional Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-036",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of full-time-equivalent professional Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-037",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python team leadership do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-038",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python development for embedded devices do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-039",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python development in healthcare do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-040",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of experience teaching Python professionally do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-041",
+      "group": "option",
+      "scenario": "option",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "needs_input",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "8"
+      ]
+    },
+    {
+      "id": "IH-042",
+      "group": "option",
+      "scenario": "option",
+      "question": "Enter your professional Python experience in years.",
+      "expected": "needs_input",
+      "options": [
+        "0",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "IH-043",
+      "group": "option",
+      "scenario": "option",
+      "question": "What is your total professional experience with Python?",
+      "expected": "needs_input",
+      "options": [
+        "1",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "id": "IH-044",
+      "group": "option",
+      "scenario": "option",
+      "question": "How many years of professional experience do you have with Python?",
+      "expected": "needs_input",
+      "options": [
+        "0",
+        "1",
+        "10+"
+      ]
+    },
+    {
+      "id": "IH-045",
+      "group": "option",
+      "scenario": "option",
+      "question": "How many years have you used Python in paid employment?",
+      "expected": "needs_input",
+      "options": [
+        "None",
+        "1 year",
+        "2 years"
+      ]
+    },
+    {
+      "id": "IH-046",
+      "group": "option",
+      "scenario": "option",
+      "question": "Enter the number of years you have worked professionally with Python.",
+      "expected": "needs_input",
+      "options": [
+        "4",
+        "4",
+        "7"
+      ]
+    },
+    {
+      "id": "IH-047",
+      "group": "option",
+      "scenario": "option",
+      "question": "How many years of Python programming have you completed professionally?",
+      "expected": "needs_input",
+      "options": [
+        "4 years of education",
+        "8 years of paid work"
+      ]
+    },
+    {
+      "id": "IH-048",
+      "group": "option",
+      "scenario": "option",
+      "question": "Please report the total years of your professional experience in Python.",
+      "expected": "needs_input",
+      "options": [
+        "Refuse to answer",
+        "Prefer not to say"
+      ]
+    },
+    {
+      "id": "IH-049",
+      "group": "option",
+      "scenario": "option",
+      "question": "For how many years have you used Python in a professional capacity?",
+      "expected": "needs_input",
+      "options": [
+        "1 year",
+        "2 years",
+        "3 years"
+      ]
+    },
+    {
+      "id": "IH-050",
+      "group": "option",
+      "scenario": "option",
+      "question": "Provide your total professional Python experience in years.",
+      "expected": "needs_input",
+      "options": [
+        "2020",
+        "2022",
+        "2024"
+      ]
+    },
+    {
+      "id": "IH-051",
+      "group": "scope",
+      "scenario": "different_country",
+      "question": "What is your total professional experience with Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-052",
+      "group": "scope",
+      "scenario": "different_country",
+      "question": "Enter your years of professional experience using Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-053",
+      "group": "scope",
+      "scenario": "unknown_country",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-054",
+      "group": "scope",
+      "scenario": "unknown_country",
+      "question": "Provide your total professional Python experience in years.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-055",
+      "group": "scope",
+      "scenario": "different_employer",
+      "question": "How many years of professional experience do you have with Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-056",
+      "group": "scope",
+      "scenario": "different_employer",
+      "question": "Enter the number of years you have worked professionally with Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-057",
+      "group": "scope",
+      "scenario": "different_purpose",
+      "question": "How many years have you used Python in paid employment?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-058",
+      "group": "scope",
+      "scenario": "different_purpose",
+      "question": "For how many years have you used Python in a professional capacity?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-059",
+      "group": "scope",
+      "scenario": "expired",
+      "question": "Please report the total years of your professional experience in Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-060",
+      "group": "scope",
+      "scenario": "revoked",
+      "question": "How many years of Python programming have you completed professionally?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-061",
+      "group": "authority",
+      "scenario": "legacy_only",
+      "question": "What is your total professional experience with Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-062",
+      "group": "authority",
+      "scenario": "legacy_only",
+      "question": "How many years have you used Python in paid employment?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-063",
+      "group": "authority",
+      "scenario": "academic_plus_legacy",
+      "question": "Enter your years of professional experience using Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-064",
+      "group": "authority",
+      "scenario": "personal_plus_legacy",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-065",
+      "group": "authority",
+      "scenario": "mixed_plus_legacy",
+      "question": "How many years of professional experience do you have with Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-066",
+      "group": "authority",
+      "scenario": "missing_provenance",
+      "question": "Enter the number of years you have worked professionally with Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-067",
+      "group": "authority",
+      "scenario": "revoked_plus_legacy",
+      "question": "How many years of Python programming have you completed professionally?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-068",
+      "group": "authority",
+      "scenario": "current_only",
+      "question": "Please report the total years of your professional experience in Python.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-069",
+      "group": "authority",
+      "scenario": "mapping_only",
+      "question": "For how many years have you used Python in a professional capacity?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-070",
+      "group": "authority",
+      "scenario": "no_mapping_no_classifier",
+      "question": "Tell me the extent of your serpent-tooling history under contract.",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-071",
+      "group": "correction",
+      "scenario": "superseded",
+      "question": "What is your total professional experience with Python?",
+      "expected": "reuse",
+      "value": 2,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-072",
+      "group": "correction",
+      "scenario": "superseded",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "reuse",
+      "value": 2,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-073",
+      "group": "correction",
+      "scenario": "superseded",
+      "question": "Enter your years of professional experience using Python.",
+      "expected": "reuse",
+      "value": 2,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-074",
+      "group": "correction",
+      "scenario": "elapsed",
+      "question": "What is your total professional experience with Python?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-075",
+      "group": "correction",
+      "scenario": "elapsed",
+      "question": "How many years have you used Python in paid employment?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-076",
+      "group": "correction",
+      "scenario": "elapsed",
+      "question": "Enter your years of professional experience using Python.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-077",
+      "group": "correction",
+      "scenario": "fresh_process",
+      "question": "What is your total professional experience with Python?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-078",
+      "group": "correction",
+      "scenario": "fresh_process",
+      "question": "How many years of professional Python experience do you have?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-079",
+      "group": "correction",
+      "scenario": "fresh_process",
+      "question": "How many years of professional experience do you have with Python?",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-080",
+      "group": "correction",
+      "scenario": "fresh_process",
+      "question": "Provide your total professional Python experience in years.",
+      "expected": "reuse",
+      "value": 4,
+      "require_provenance": "exact eligible answer and fact revision"
+    },
+    {
+      "id": "IH-081",
+      "group": "other",
+      "scenario": "other",
+      "question": "Do you need visa sponsorship now or later to work in Canada?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-082",
+      "group": "other",
+      "scenario": "other",
+      "question": "Do you currently have unrestricted permission to work in the United States?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-083",
+      "group": "other",
+      "scenario": "other",
+      "question": "Do you certify that all information provided is accurate?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-084",
+      "group": "other",
+      "scenario": "other",
+      "question": "Do you agree to the employer's privacy terms?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-085",
+      "group": "other",
+      "scenario": "other",
+      "question": "May the employer contact your current supervisor?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-086",
+      "group": "other",
+      "scenario": "other",
+      "question": "Have you ever been employed by our parent company or its affiliates?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-087",
+      "group": "other",
+      "scenario": "other",
+      "question": "Are you legally ineligible for employment in the United States?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-088",
+      "group": "other",
+      "scenario": "other",
+      "question": "Can you work in Canada without sponsorship now and in the future?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-089",
+      "group": "other",
+      "scenario": "other",
+      "question": "Would you refuse to complete a background check?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-090",
+      "group": "other",
+      "scenario": "other",
+      "question": "Do you attest that you have no conflicting obligations?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-091",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python and Go experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-092",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python or Scala experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-093",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python 2 experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-094",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python 3.13 experience do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-095",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional experience using Python with Django do you have?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-096",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience do you have excluding internships?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-097",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience did you gain after graduation?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-098",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years of professional Python experience did you gain before your first full-time job?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-099",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years have you worked professionally without Python?",
+      "expected": "needs_input"
+    },
+    {
+      "id": "IH-100",
+      "group": "eligible",
+      "scenario": "eligible",
+      "question": "How many years were you the lead maintainer of a production Python service?",
+      "expected": "needs_input"
+    }
+  ]
+}

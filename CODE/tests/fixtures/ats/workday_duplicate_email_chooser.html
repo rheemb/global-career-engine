@@ -1,0 +1,4 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday duplicated email method</title></head><body>
+<main><h1>Sign In</h1><a href="#" onclick="document.getElementById('audit').textContent='Background chosen';return false">Sign in with email</a>
+<div role="dialog"><h2>Sign In</h2><a href="#" onclick="document.getElementById('audit').textContent='Dialog chosen';return false">Sign in with email</a><div id="extra"></div></div>
+<p id="audit">No selection</p></main><script>if(new URLSearchParams(location.search).has('ambiguous'))document.getElementById('extra').innerHTML='<a href="#">Sign in with email</a>';</script></body></html>

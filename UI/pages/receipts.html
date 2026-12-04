@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipts — Global Career Engine</title>
+<link rel="stylesheet" href="/static/styles/tokens.css">
+<link rel="stylesheet" href="/static/styles/components.css">
+<link rel="stylesheet" href="/static/styles/pages.css">
+</head>
+<body class="page-shell" data-page="receipts">
+<header class="page-topbar">
+  <a class="page-brand" href="/">global career engine</a>
+  <nav class="page-nav" aria-label="Connected views">
+    <a href="/tracking">Tracking</a>
+    <a href="/receipts" aria-current="page">Receipts</a>
+    <a href="/match">Match</a>
+    <a href="/health">Health</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Receipts and claims</h1>
+  <p class="lede">Only a confirmed external receipt is verified. A dry run, an uncertain outcome and a manual label remain visibly unverified.</p>
+  <p id="receipts-alert" class="alert" role="alert" tabindex="-1" hidden></p>
+  <p id="receipts-status" class="muted" role="status" aria-live="polite"></p>
+  <section class="panel" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">Workflow</h2>
+    <form id="lookup-form" class="page-form" autocomplete="off">
+      <label>Workflow id
+        <input name="workflow_id" id="workflow-id" required>
+      </label>
+      <button type="submit" id="lookup-submit">Load receipts</button>
+      <p id="lookup-reason" class="disabled-reason">Enter a workflow id, then load its receipts.</p>
+    </form>
+  </section>
+  <section id="receipts-panel" class="stack" aria-busy="false" aria-label="Receipt projection">
+    <div class="panel"><p class="empty-state">No receipts loaded yet.</p></div>
+  </section>
+</main>
+<script type="module" src="/static/pages/receipts.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday Review</title></head><body>
+<h2>My Experience</h2><h4>Education</h4><input id="education-16--schoolName" value="Example University">
+<button id="education-16--degree" aria-haspopup="listbox" aria-controls="degree-options" onclick="document.getElementById('degree-options').hidden=false">Select One</button>
+<div id="degree-options" role="listbox" hidden><div role="option" onclick="document.getElementById('education-16--degree').textContent=this.textContent;this.parentElement.hidden=true">Bachelor of Science</div></div>
+<div id="neighbor-options" role="listbox"><div role="option" onclick="document.getElementById('neighbor-result').textContent='neighbor-changed'">Bachelor of Science</div></div>
+<output id="neighbor-result">neighbor-unchanged</output>
+</body></html>

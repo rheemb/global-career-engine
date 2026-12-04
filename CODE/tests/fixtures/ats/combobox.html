@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock ATS — Custom combobox</title></head>
+<body>
+<h1>Job Application — Department</h1>
+<form id="app" action="#" method="post" onsubmit="return false;">
+  <label id="dept-label">Department</label>
+  <div id="dept-combo" role="combobox" tabindex="0" aria-labelledby="dept-label" aria-expanded="false" aria-controls="dept-list">Select department…</div>
+  <ul id="dept-list" role="listbox" hidden>
+    <li role="option" data-value="eng">Engineering</li>
+    <li role="option" data-value="data">Data Science</li>
+    <li role="option" data-value="design">Design</li>
+  </ul>
+  <button id="continue" type="button">Continue</button>
+</form>
+<script>
+const combo = document.getElementById('dept-combo');
+const list = document.getElementById('dept-list');
+combo.addEventListener('click', () => {
+  const open = list.hidden;
+  list.hidden = !open;
+  combo.setAttribute('aria-expanded', String(open));
+});
+list.querySelectorAll('[role="option"]').forEach((o) => {
+  o.addEventListener('click', () => {
+    combo.textContent = o.textContent;
+    combo.setAttribute('data-value', o.dataset.value);
+    list.hidden = true;
+    combo.setAttribute('aria-expanded', 'false');
+  });
+});
+</script>
+</body>
+</html>

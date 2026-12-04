@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock ATS — Multi-step application</title></head>
+<body>
+<div id="step1">
+  <h1>Step 1 — Personal Information</h1>
+  <label for="first">First name</label>
+  <input id="first" name="first_name" type="text" required>
+  <button id="next1" type="button">Next</button>
+</div>
+<div id="step2" hidden>
+  <h1>Step 2 — Experience</h1>
+  <label for="years">Years of experience</label>
+  <input id="years" name="years" type="text">
+  <button id="next2" type="button">Next</button>
+</div>
+<div id="step3" hidden>
+  <h1>Step 3 — Review</h1>
+  <p id="review-summary">Please review your application.</p>
+  <button id="submit" type="button">Submit application</button>
+</div>
+<script>
+document.getElementById('next1').addEventListener('click', () => {
+  document.getElementById('step1').hidden = true;
+  document.getElementById('step2').hidden = false;
+});
+document.getElementById('next2').addEventListener('click', () => {
+  document.getElementById('step2').hidden = true;
+  document.getElementById('step3').hidden = false;
+});
+</script>
+</body>
+</html>

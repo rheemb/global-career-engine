@@ -1,0 +1,7 @@
+<!doctype html><title>Workday auth form fixture</title><main>
+<form id="signup"><input type="text" data-automation-id="email">
+<input type="password" data-automation-id="password"></form>
+<p id="status">Form available</p></main>
+<script>document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') { document.querySelector('#signup').remove();document.querySelector('#status').textContent='Form dismissed'; }
+});</script>

@@ -1,0 +1,39 @@
+{
+  "type": "web",
+  "web": {
+    "results": [
+      {
+        "title": "Senior Data Engineer - Amgen",
+        "url": "https://www.linkedin.com/jobs/view/4472630886",
+        "description": "Amgen is hiring a Senior Data Engineer in Boston, MA. Build scalable pipelines on AWS...",
+        "age": "2 days ago",
+        "page_age": "2026-09-28T10:15:00.000-04:00",
+        "profile": {"name": "LinkedIn"}
+      },
+      {
+        "title": "Data Engineer, Analytics Platform",
+        "url": "https://jobs.lever.co/acmecorp/8f2c1d90-aaaa-bbbb-cccc-0123456789ab",
+        "description": "Acme Corp is looking for a Data Engineer to join the Analytics Platform team (Remote - US).",
+        "age": "1 day ago",
+        "page_age": "2026-09-30T09:00:00.000-04:00",
+        "profile": {"name": "Lever"}
+      },
+      {
+        "title": "Staff Data Engineer (Remote - US)",
+        "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIA/job/US-CA-Santa-Clara/Staff-Data-Engineer_JR198744",
+        "description": "NVIDIA is seeking a Staff Data Engineer to build large-scale data platforms...",
+        "age": "5 days ago",
+        "page_age": "2026-09-26T12:30:00.000-04:00",
+        "profile": {"name": "myworkdayjobs.com"}
+      },
+      {
+        "title": "Result without a URL — the parser must drop it",
+        "description": "No url field at all."
+      }
+    ]
+  },
+  "query": {
+    "original": "site:linkedin.com OR site:lever.co OR site:nvidia.wd5.myworkdayjobs.com (\"data engineer\") (Boston, MA)",
+    "show_strict": true
+  }
+}

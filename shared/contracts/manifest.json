@@ -1,0 +1,42 @@
+[
+  {
+    "contract": "RevisionRef",
+    "version": "gce-next/v1",
+    "sha256": "64562c1e0a7a17f98c1faf846f2f4b6a5ebad6f90f0d8d651cb9fdf7bcae89f6"
+  },
+  {
+    "contract": "CommandEnvelope",
+    "version": "gce-next/v1",
+    "sha256": "3c23452e4b4e734eb78e4af7be8ad5cb95a5b75e182eafc3a14ff9ec431cbb87"
+  },
+  {
+    "contract": "ChannelContext",
+    "version": "gce-next/v1",
+    "sha256": "a1ec84a04d5bcceb15caedf3dd783f1255eeeffedd09668f9f90752996e432b6"
+  },
+  {
+    "contract": "SourceObservation",
+    "version": "gce-next/v1",
+    "sha256": "f6d28962600e8a5861ba6985c75d6aa52744a283f7d61b70219e3a4899c56a3b"
+  },
+  {
+    "contract": "DestinationResolution",
+    "version": "gce-next/v1",
+    "sha256": "a8bc60f716cfee64baab138f3ffaa8cc7a7a0f4b7fae1fb4bb292a0285c0cd39"
+  },
+  {
+    "contract": "ExperienceFact",
+    "version": "gce-next/v1",
+    "sha256": "eebff4ce8fe80a9e3ce7c4d3d0076ee0ee66b5809f747a3a79d08b652d5a2fb4"
+  },
+  {
+    "contract": "EventEnvelope",
+    "version": "gce-next/v1",
+    "sha256": "0b9191f63cd46982fbcf1010764d595e7ec34b6ba6738fd2626e72563647f268"
+  },
+  {
+    "contract": "BrowserEnvelope",
+    "version": "gce-next/v1",
+    "sha256": "92bb9088f8b40231bbadaf6f04323ffa4b8f927e3319363e73a667e7bb53b3c0"
+  }
+]

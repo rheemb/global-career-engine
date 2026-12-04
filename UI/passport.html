@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate Passport — reviewed import</title>
+<link rel="stylesheet" href="/static/styles/tokens.css">
+<link rel="stylesheet" href="/static/styles/layout.css">
+<link rel="stylesheet" href="/static/styles/components.css">
+<link rel="stylesheet" href="/static/passport.css?v=passport-guidance-1">
+<script src="/static/passport.js" defer></script>
+<script src="/static/passport-sections.js?v=passport-guidance-1" defer></script>
+</head>
+<body class="passport-page">
+<a class="passport-skip" href="#passport-main">Skip to Passport workspace</a>
+<header class="passport-head">
+  <div>
+    <a class="passport-back" href="/">← Global Career Engine</a>
+    <h1>Candidate Passport</h1>
+    <p>Review candidate records and source evidence. Import a document when you need to add evidence for review.</p>
+  </div>
+  <div id="principal" class="passport-principal" role="status">Checking reviewer access…</div>
+</header>
+
+<main id="passport-main" class="passport-main" tabindex="-1">
+  <div id="session-loading" class="passport-panel passport-loading" role="status">
+    <span class="passport-spinner" aria-hidden="true"></span> Checking reviewer access…
+  </div>
+  <section id="auth-panel" class="passport-panel" hidden aria-labelledby="auth-title">
+    <h2 id="auth-title" tabindex="-1">Review authentication required</h2>
+    <p id="auth-message" class="passport-error" role="alert"></p>
+    <div class="passport-actions">
+      <button id="auth-retry" class="passport-button primary" type="button">Retry access check</button>
+    </div>
+  </section>
+
+  <nav id="passport-nav" class="passport-nav" aria-label="Passport workspace" hidden>
+    <a href="#canonical-panel">Candidate records</a>
+    <a href="#coverage-panel">Coverage</a>
+    <a href="#import-panel">Import a document</a>
+    <a href="#facts-panel">Imported facts</a>
+  </nav>
+
+  <section id="canonical-panel" class="passport-panel" hidden aria-labelledby="canonical-title">
+    <header class="passport-panel-head">
+      <div>
+        <h2 id="canonical-title" tabindex="-1">Candidate records</h2>
+        <p>Open a section to edit it. Preview and confirm the proposal to save your changes.</p>
+      </div>
+      <span id="canonical-progress" class="passport-chip" role="status" hidden></span>
+    </header>
+    <div class="passport-profile-tools">
+      <div class="passport-actions">
+        <label class="passport-field">Your owned profile
+          <select id="canonical-profile"><option value="">Choose a profile</option></select>
+        </label>
+        <button id="canonical-reload" class="passport-button" type="button" aria-describedby="canonical-refresh-help">Refresh profile</button>
+      </div>
+      <p id="canonical-refresh-help" class="passport-note">Refresh loads the saved version of all eight sections. Preview and confirm any edits you want to keep first.</p>
+      <details class="passport-data-guide">
+        <summary>Where your résumé, Passport, and Vault are used</summary>
+        <ul>
+          <li><strong>Base résumé.</strong> The registered résumé supplies the source for tailored PDFs. Application preparation can also read candidate details from it when the workflow has no linked Passport profile.</li>
+          <li><strong>Passport.</strong> Confirmed facts can support a résumé claim when the draft cites eligible evidence. Application preparation reads permitted sections from a linked profile. Choosing a profile here opens it for review.</li>
+          <li><strong>Answer Vault.</strong> Reuses approved answers for matching form questions. For a question in <a href="/#needs">Needs Input</a>, choose Save as reusable answer when offered. <a href="/#vault">Open Answer Vault</a>.</li>
+        </ul>
+      </details>
+      <details id="canonical-create-panel">
+        <summary>Create a profile</summary>
+        <p>Type <strong>CREATE</strong> to start with an empty profile. Missing values remain unknown.</p>
+        <div class="passport-actions">
+          <label class="passport-field">Type CREATE <input id="canonical-create-token" autocomplete="off" spellcheck="false"></label>
+          <button id="canonical-create" class="passport-button primary" type="button">Create empty profile</button>
+        </div>
+      </details>
+    </div>
+    <p id="canonical-status" class="passport-note" role="status"></p>
+    <div class="passport-actions">
+      <p id="canonical-error" class="passport-error" role="alert"></p>
+      <button id="canonical-retry" class="passport-button" type="button" hidden>Retry profile load</button>
+    </div>
+    <div id="canonical-loading" class="passport-loading" role="status" hidden>
+      <span class="passport-spinner" aria-hidden="true"></span> Loading candidate records…
+    </div>
+    <div id="canonical-empty" class="passport-empty" hidden>
+      <h3>Select a profile</h3>
+      <p id="canonical-empty-note">Choose an owned profile to view its sections.</p>
+    </div>
+    <p id="canonical-keys" class="passport-note" hidden>Use ↑, ↓, Home and End to move between section headings. Press Enter or Space to open a section.</p>
+    <div id="canonical-sections" aria-describedby="canonical-keys"></div>
+  </section>
+
+  <section id="coverage-panel" class="passport-panel" hidden aria-labelledby="coverage-title">
+    <header class="passport-panel-head">
+      <div>
+        <h2 id="coverage-title" tabindex="-1">Imported source evidence and coverage</h2>
+        <p>Review evidence and proposals from your latest 100 import receipts.</p>
+      </div>
+      <button id="refresh-facts" class="passport-button" type="button">Refresh imported facts</button>
+    </header>
+    <div class="passport-coverage">
+      <p id="coverage-counts" role="status"></p>
+      <span id="facts-observed" class="passport-note" role="status"></span>
+    </div>
+    <div class="passport-actions">
+      <p id="facts-error" class="passport-error" role="alert"></p>
+      <button id="facts-retry" class="passport-button" type="button" hidden>Retry evidence refresh</button>
+    </div>
+    <details>
+      <summary>Source evidence and candidate-record availability</summary>
+      <p>Unknown values need review before use. Use the section editors to confirm exact values and evidence references. Ownerless legacy records require trusted ownership provisioning.</p>
+      <ul>
+        <li>Employment and education retain their existing record IDs and provenance.</li>
+        <li>Skills, projects, metrics, preferences and stories have their own review decisions.</li>
+        <li>Approved answers retain their Vault or source-workflow scope.</li>
+      </ul>
+      <details id="sensitive-coverage">
+        <summary>Sensitive sections and reusable answers</summary>
+        <p>Sensitive editors start collapsed. Review identity comes from the configured signer.</p>
+      </details>
+    </details>
+  </section>
+
+  <section id="import-panel" class="passport-panel" hidden aria-labelledby="import-title">
+    <h2 id="import-title" tabindex="-1">Select one private source</h2>
+    <p id="document-help">Choose a PDF or DOCX up to 10 MB. After extraction, the temporary file is deleted and the short-lived preview retains the extracted text.</p>
+    <form id="preview-form" class="passport-form">
+      <div class="passport-grid passport-upload">
+        <label class="passport-field">Document
+          <input id="document" type="file" aria-describedby="document-help" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+        </label>
+        <label class="passport-field">Source label (optional)
+          <input id="source-label" type="text" maxlength="128" placeholder="Defaults to the selected filename">
+        </label>
+      </div>
+      <div class="passport-actions">
+        <button class="passport-button primary" type="submit">Preview selected file</button>
+        <span id="preview-status" class="passport-note" role="status"></span>
+      </div>
+      <p id="preview-error" class="passport-error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="preview-panel" class="passport-panel" hidden aria-labelledby="preview-title">
+    <h2 id="preview-title" tabindex="-1">Review extracted facts</h2>
+    <p>Every extracted fact starts <strong>unverified</strong>. Select facts you recognize. Resolve any conflicts through review before reuse.</p>
+    <div id="preview-banner" class="passport-banner" role="status"></div>
+    <p id="preview-selection" class="passport-note" role="status"></p>
+    <table class="passport-table" aria-label="Extracted facts">
+      <thead><tr><th scope="col">Select</th><th scope="col">Source quote</th><th scope="col">Status</th><th scope="col">Conflict</th></tr></thead>
+      <tbody id="preview-facts"></tbody>
+    </table>
+    <div class="passport-actions passport-actions-gap">
+      <button id="select-new" class="passport-button" type="button">Select new facts</button>
+      <label class="passport-field passport-field-token">Type IMPORT
+        <input id="import-token" class="passport-token" type="text" autocomplete="off" spellcheck="false" aria-describedby="preview-selection">
+      </label>
+      <button id="confirm-import" class="passport-button primary" type="button">Import selected as unverified</button>
+    </div>
+    <p id="import-error" class="passport-error" role="alert"></p>
+    <a href="#document">Choose or preview a document again</a>
+  </section>
+
+  <section id="facts-panel" class="passport-panel" hidden aria-labelledby="facts-title">
+    <h2 id="facts-title" tabindex="-1">Imported facts and proposals</h2>
+    <p>Review the source quote before proposing a fact. Confirmation applies to the exact revision and use scope shown.</p>
+    <div id="facts-loading" class="passport-loading" role="status" hidden>
+      <span class="passport-spinner" aria-hidden="true"></span> Loading imported facts…
+    </div>
+    <div id="facts-list" class="passport-facts"></div>
+  </section>
+</main>
+<p id="passport-toast" class="passport-toast" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html><title>Workday modal fixture</title>
+<header id="chrome"></header><main><h1>Example Role</h1>
+<div role="dialog" aria-label="Apply to this job">
+<button type="button" data-automation-id="closeButton">Close</button>
+<a role="button" href="#resume" data-automation-id="autofillWithResume">Autofill with Resume</a>
+<a role="button" href="#manual" data-automation-id="applyManually">Apply Manually</a>
+<a role="button" href="#last" data-automation-id="useMyLastApplication">Use My Last Application</a>
+</div></main>
+<script>
+for (let i = 0; i < 35; i++) {
+  const b = document.createElement('button');
+  b.textContent = 'Navigation ' + i;
+  document.getElementById('chrome').appendChild(b);
+  const link = document.createElement('a');
+  link.href = '#nav-' + i;
+  link.textContent = 'Navigation link ' + i;
+  document.getElementById('chrome').appendChild(link);
+}
+</script>

@@ -1,0 +1,116 @@
+# Domain rules and vocabularies (Phase 4).
+#
+# Recorded from the existing agent/scoring vocabularies so country/domain rules
+# are reviewable configuration instead of being scattered. The Phase 4 agents
+# keep their built-in deterministic defaults; this file documents the canonical
+# term lists and is available to later phases/UI. It is not read at import time,
+# so importing an agent performs no I/O.
+version: 1
+
+# Market/role keywords considered in-scope (from career-voyage roles.yaml).
+roles:
+  keywords:
+    - data engineer
+    - analytics engineer
+    - machine learning engineer
+    - databricks engineer
+    - python data engineer
+  exclude_keywords:
+    - intern
+    - internship
+    - volunteer
+    - campus
+    - new grad
+
+# Role-expansion synonyms (from career-voyage scoring.role_scorer).
+role_expansions:
+  data engineer: [data engineer, analytics engineer, etl, data platform, data pipeline, big data]
+  analytics engineer: [analytics engineer, data engineer, dbt, analytics]
+  data analyst: [data analyst, business intelligence, bi analyst, reporting analyst, insights]
+  machine learning engineer: [machine learning engineer, ml engineer, machine learning]
+  ai engineer: [ai engineer, artificial intelligence, generative ai, genai, llm]
+  cloud data engineer: [cloud data engineer, azure data, aws data, gcp data, cloud data]
+  databricks engineer: [databricks, spark, pyspark]
+  python data engineer: [python, data engineer]
+  business intelligence engineer: [business intelligence engineer, bi engineer, power bi, tableau]
+  etl developer: [etl developer, etl, elt]
+  data platform engineer: [data platform engineer, data platform, data infrastructure]
+
+# JD-analysis vocabularies (from layoff-pilot jd_analysis).
+skills:
+  - python
+  - sql
+  - r
+  - java
+  - scala
+  - go
+  - javascript
+  - typescript
+  - pyspark
+  - pandas
+  - numpy
+  - spark
+  - hadoop
+  - kafka
+  - airflow
+  - dbt
+  - machine learning
+  - deep learning
+  - data science
+  - statistics
+  - data engineering
+  - analytics
+  - etl
+  - elt
+  - data modeling
+
+tools:
+  - aws
+  - azure
+  - gcp
+  - snowflake
+  - databricks
+  - redshift
+  - bigquery
+  - docker
+  - kubernetes
+  - terraform
+  - tableau
+  - power bi
+  - looker
+  - git
+  - jenkins
+  - postgres
+  - mongodb
+  - athena
+  - glue
+  - lambda
+
+domain_terms:
+  - data pipeline
+  - data pipelines
+  - data warehouse
+  - data lake
+  - data governance
+  - governance
+  - compliance
+  - finance
+  - fintech
+  - healthcare
+  - insurance
+  - e-commerce
+  - saas
+  - llm
+  - ai
+  - machine learning
+
+# Domains for the (Country, Domain) base-resume matrix (Phase 1/10).
+matrix_domains:
+  data_engineering:
+    label: Data Engineering
+    slug: DataEng
+    skill_terms: [python, sql, spark, etl, data modeling, airflow, dbt]
+  analytics:
+    label: Analytics
+    slug: Analyst
+    skill_terms: [sql, data visualization, stakeholder reporting, data modeling, experimentation]

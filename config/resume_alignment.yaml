@@ -1,0 +1,134 @@
+# Explainable resume/JD alignment configuration (Phase 11).
+#
+# This is a transparent, configured alignment score — NOT an employer ATS
+# result. It is deliberately separate from config/scoring.yaml, which is the
+# opportunity/discovery prioritization score.
+#
+# The aggregate is a weighted average over the *applicable* components only
+# (N/A components are dropped and the remaining weights are renormalized):
+#
+#   score = 100 * sum(weight_i * score_i for applicable i) / sum(weight_i)
+#
+# Every component exposes numerator, denominator, weight and citations so the
+# number can be audited. Coverage uses SETS of normalized terms, so repeating a
+# keyword cannot inflate it.
+
+scorer_version: alignment/v1
+
+weights:
+  required_keyword_coverage: 0.30
+  preferred_keyword_coverage: 0.10
+  skill_coverage: 0.20
+  responsibility_alignment: 0.25
+  experience_alignment: 0.15
+
+# Minimum share of a requirement's key terms that must appear in the resume for
+# the requirement to count as covered.
+requirement_overlap_threshold: 0.5
+responsibility_overlap_threshold: 0.4
+
+# Formatting validation bounds (words) and required section headings.
+formatting:
+  min_words: 40
+  max_words: 1400
+  required_sections:
+    - summary
+    - experience
+    - skills
+    - education
+  forbid_placeholders:
+    - "{{"
+    - "}}"
+    - "lorem ipsum"
+    - "todo"
+    - "tbd"
+
+# Normalized term aliases (applied to both JD and resume before comparison).
+aliases:
+  postgresql: postgres
+  k8s: kubernetes
+  "power bi": powerbi
+  "powerbi": powerbi
+  "ci/cd": cicd
+  "ci-cd": cicd
+  genai: llm
+  "generative ai": llm
+  llms: llm
+  "big query": bigquery
+  "node.js": nodejs
+  "nodejs": nodejs
+
+stopwords:
+  - the
+  - a
+  - an
+  - and
+  - or
+  - but
+  - in
+  - on
+  - at
+  - to
+  - for
+  - of
+  - with
+  - is
+  - are
+  - was
+  - were
+  - be
+  - been
+  - being
+  - have
+  - has
+  - had
+  - will
+  - would
+  - could
+  - should
+  - can
+  - you
+  - your
+  - we
+  - our
+  - they
+  - their
+  - this
+  - that
+  - from
+  - by
+  - as
+  - into
+  - across
+  - role
+  - team
+  - teams
+  - job
+  - work
+  - experience
+  - skills
+  - including
+  - strong
+  - build
+  - building
+  - using
+  - used
+  - new
+  - help
+  - ability
+  - responsibilities
+  - requirements
+  - preferred
+  - company
+  - required
+  - must
+  - need
+  - years
+  - year
+  - plus
+  - nice
+
+limitations_note: >-
+  Alignment is a configured, transparent score over the supplied JD, resume and
+  evidence. It is not an employer ATS result and makes no claim about how any
+  specific ATS would rank this resume.

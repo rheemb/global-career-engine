@@ -1,0 +1,30 @@
+# ETL configuration (Phase 2). Local-only; no provider is enabled for live use.
+#
+# The pipeline stages raw/clean rows into DuckDB and publishes a committed
+# batch manifest. SQLite authority and the durable publication receipt arrive in
+# Phase 6.
+version: 1
+
+job_boards:
+  provider: vendored_jobspy
+  sites:
+    - linkedin
+    - indeed
+    - google
+  results_wanted_per_query: 20
+  linkedin_fetch_description: true
+
+freshness:
+  default_days: 30
+  strict_days: 7
+
+filters:
+  min_score: 0.1
+
+duckdb:
+  database: analytics.duckdb
+  tables:
+    batches: etl_batches
+    raw: raw_jobs
+    clean: clean_jobs
+    observations: source_observations

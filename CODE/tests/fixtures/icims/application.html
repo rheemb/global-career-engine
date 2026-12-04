@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Synthetic iCIMS application</title>
+<main data-icims-requisition="{{id}}">
+  <h1>Apply for this job</h1>
+  <form id="iCIMS_ApplyForm" data-icims-application action="{{action}}" method="post">
+    <label for="name">Full name</label><input id="name" name="name" required>
+    <label for="resume">Resume</label><input type="file" id="resume" name="resume" accept="application/pdf" required>
+    <label for="why">Why this role?</label><textarea id="why" name="why" required></textarea>
+    <label for="schedule">Preferred schedule</label>
+    <select name="schedule" id="schedule" required>
+      <option value="">Choose one</option><option value="early">Early</option><option value="late">Late</option>
+    </select>
+    <fieldset>
+      <legend>Work preference</legend>
+      <label><input name="preference" type="radio" value="remote" required>Remote</label>
+      <label><input name="preference" type="radio" value="office">Office</label>
+    </fieldset>
+    <div id="conditional" hidden><label for="zone">Time zone</label><input name="zone" id="zone"></div>
+    {{extra}}
+    <section data-icims-review><h2>Review application</h2></section>
+    {{save}}
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const nameField = document.querySelector('#name');
+  const zone = document.querySelector('#zone');
+  form.addEventListener('change', event => {
+    if (event.target.name === 'preference') {
+      zone.parentElement.hidden = event.target.value !== 'remote';
+      zone.required = !zone.parentElement.hidden;
+    }
+  });
+  document.querySelector('#save')?.addEventListener('click', () => {
+    document.querySelector('[data-icims-review]').remove();
+  });
+  {{script}}
+</script>

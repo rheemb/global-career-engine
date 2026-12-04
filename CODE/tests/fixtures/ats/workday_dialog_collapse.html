@@ -1,0 +1,10 @@
+<!doctype html><title>Workday sign in rerender fixture</title><main>
+<form><input id="background-password" type="password"></form>
+<section role="dialog" aria-label="Sign In" style="min-height:100px">
+<form><input id="dialog-email" type="text" data-automation-id="email">
+<input id="dialog-password" type="password" data-automation-id="password"></form>
+</section></main>
+<script>setTimeout(() => {
+document.querySelector('[role=dialog]').remove();
+document.querySelector('#background-password').id='dialog-password';
+}, 2500);</script>

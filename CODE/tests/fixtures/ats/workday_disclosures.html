@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Workday — Voluntary Disclosures (fixture)</title></head>
+<body>
+<nav aria-label="Application steps">
+  <span>Application Questions</span>
+  <span aria-current="step">Voluntary Disclosures</span>
+  <span>Review</span>
+</nav>
+<h1>Voluntary Disclosures</h1>
+<form id="app" action="#" method="post" onsubmit="return false;">
+  <fieldset>
+    <legend>What is your race/ethnicity?</legend>
+    <label><input type="radio" name="race" value="asian"> Asian</label>
+    <label><input type="radio" name="race" value="white"> White</label>
+    <label><input type="radio" name="race" value="decline"> Prefer not to answer</label>
+  </fieldset>
+  <label for="gender">What is your gender?</label>
+  <select id="gender" name="gender">
+    <option value="">Select…</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+    <option value="decline">Prefer not to answer</option>
+  </select>
+  <fieldset>
+    <legend>Do you have a disability?</legend>
+    <label><input type="radio" name="disability" value="yes"> Yes</label>
+    <label><input type="radio" name="disability" value="no"> No</label>
+  </fieldset>
+  <div id="accommodation-wrap" hidden>
+    <label for="accommodation">What accommodation do you require?</label>
+    <input id="accommodation" name="accommodation" type="text">
+  </div>
+  <button id="continue" type="button">Save and Continue</button>
+</form>
+<script>
+function refresh() {
+  const checked = document.querySelector('input[name="disability"]:checked');
+  document.getElementById('accommodation-wrap').hidden = !(checked && checked.value === 'yes');
+}
+document.querySelectorAll('input[name="disability"]').forEach((r) => {
+  r.addEventListener('change', refresh);
+});
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday exact country commit</title></head><body>
+<main><h1>My Information</h1><form onsubmit="return false">
+<button type="button" name="country" aria-haspopup="listbox" aria-controls="countries" onclick="openCountry()">Select One</button>
+<div id="countries" role="listbox" tabindex="-1" hidden></div><p id="audit">No unintended selection</p>
+</form></main><script>
+const button=document.querySelector('[name=country]'), popup=document.getElementById('countries');
+const labels=new URLSearchParams(location.search).has('notifications') ? ['Notifications'] : ['Uruguay','United States of America'];
+let query='', active='';
+function commit(label) { button.textContent=label; popup.hidden=true; if(label==='Uruguay')document.getElementById('audit').textContent='Unintended Uruguay selection'; }
+function openCountry(){
+ query='';active='';popup.replaceChildren();
+ labels.forEach((label,i)=>{const row=document.createElement('div');row.id='option-'+i;row.role='option';row.textContent=label;row.onclick=()=>commit(label);popup.appendChild(row);});
+ popup.hidden=false;popup.focus();
+}
+popup.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){popup.hidden=true;return;}
+ if(e.key==='Enter'&&active){commit(active);return;}
+ if(e.key.length===1){query+=e.key.toLowerCase();active=labels.find(label=>label.toLowerCase().startsWith(query))||'';
+  if(active)popup.setAttribute('aria-activedescendant','option-'+labels.indexOf(active));}
+});
+</script></body></html>

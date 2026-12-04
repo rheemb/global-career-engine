@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Phone fields</title></head>
+<body><main><h1>My Information</h1>
+<input name="phone" aria-label="Phone Number*" data-phone-number="true">
+<input name="phone" aria-label="Phone Extension" data-extension="true">
+<button>Save and Continue</button></main>
+<script>
+setTimeout(function () {
+  var inserted = document.createElement('input');
+  inserted.name = 'phone';
+  inserted.setAttribute('aria-label', 'Phone Extension');
+  inserted.setAttribute('data-extension', 'new');
+  document.querySelector('[data-phone-number]').before(inserted);
+}, 1000);
+</script></body></html>

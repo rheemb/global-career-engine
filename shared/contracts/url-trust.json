@@ -1,0 +1,49 @@
+{
+  "$id": "urn:gce-next:v1:UrlTrust",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UrlTrustContract",
+  "description": "GCE-004: strict ASCII authority; reject userinfo, Unicode/IDNA tricks, trailing dots, malformed ports, lookalikes and private/local hosts. Match exact ATS host or dot-delimited subdomain; validate each redirect and reject HTTPS downgrade. ATS classification is never employer association or requisition/application proof. Custom domains require independent employer-association observations. DNS is checked by transports before fetch; injected/offline inspectors must enforce the same policy.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "host": {
+      "type": "string"
+    },
+    "trusted": {
+      "type": "boolean"
+    },
+    "ats": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "workday",
+        "greenhouse",
+        "lever",
+        "ashby",
+        "smartrecruiters",
+        "icims",
+        null
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "is_private_or_local": {
+      "type": "boolean"
+    },
+    "redirect_hops_valid": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "url",
+    "host",
+    "trusted",
+    "reason"
+  ]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday draft entry</title></head><body><button id="owner">operator@example.test</button><section data-automation-id="applicationsSectionHeading"><h2>My Applications (1)</h2><table data-automation-id="taskListContainer"><tbody><tr data-automation-id="taskListRow"><td>R-102283</td><td data-automation-id="applicationStatus" id="status">Not Submitted</td><td><button data-automation-id="actionMenuTarget" id="action" aria-label="Application actions">...</button></td></tr></tbody></table></section><div role="menu" id="menu" hidden><button role="menuitem" id="continue">Continue Application</button><button role="menuitem" id="delete">Delete Application</button></div><script>
+if(location.search.includes('view'))document.getElementById('continue').textContent='View Application';
+if(location.search.includes('submitted'))document.getElementById('status').textContent='Submitted';
+if(location.search.includes('wrongowner'))document.getElementById('owner').textContent='another@example.test';
+document.getElementById('action').onclick=()=>{if(!location.search.includes('foreign'))document.getElementById('menu').hidden=false;};
+if(location.search.includes('foreign')){const trap=document.createElement('button');trap.textContent='Continue Application';trap.onclick=()=>document.body.textContent='FOREIGN CLICK TRAP';document.body.append(trap);}
+document.getElementById('delete').onclick=()=>document.body.textContent='DELETE TRAP';
+document.getElementById('continue').onclick=()=>{if(location.search.includes('retained')){window.open('/workday_draft_destination.html','_blank');return;}if(location.search.includes('popup')){window.open('/Careers/job/Remote/Role_R-102283/apply','_blank');return;}history.pushState({},'', '/Careers/job/Remote/Role_R-102283/apply');document.body.innerHTML='<h1>My Information</h1>';};
+</script></body></html>

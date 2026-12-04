@@ -1,0 +1,38 @@
+{
+  "search_metadata": {
+    "id": "9b8a7f6e5d4c3b2a1908172635445362",
+    "status": "Success",
+    "created_at": "2026-10-01 10:04:15 UTC",
+    "total_time_taken": 1.44
+  },
+  "search_parameters": {
+    "engine": "google",
+    "q": "site:lever.co OR site:boards.greenhouse.io (\"data engineer\") (Boston, MA)",
+    "tbs": "qdr:d",
+    "hl": "en",
+    "gl": "us",
+    "google_domain": "google.com"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Data Engineer, Analytics Platform | Lever",
+      "link": "https://jobs.lever.co/acmecorp/8f2c1d90-aaaa-bbbb-cccc-0123456789ab",
+      "snippet": "Apply for Data Engineer, Analytics Platform at Acme Corp. Remote - United States.",
+      "date": "1 day ago"
+    },
+    {
+      "position": 2,
+      "title": "Data Engineer - Globex | Greenhouse",
+      "link": "https://boards.greenhouse.io/globex/jobs/1234567",
+      "snippet": "Globex is hiring a Data Engineer in Boston, MA.",
+      "date": "3 days ago"
+    },
+    {
+      "position": 3,
+      "title": "Result without a link — the parser must drop it",
+      "snippet": "No link field at all."
+    }
+  ],
+  "organic_results_count": 3
+}

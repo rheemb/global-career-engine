@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic Ashby application</title>
+<main data-ashby-main>
+  <h1>Apply for this job</h1>
+  <form id="ashby-application-form" class="ashby-application-form" method="post"
+        action="/acme/req-101/apply" enctype="multipart/form-data">
+    <label>Full name <input name="name" required></label>
+    <label>Resume <input name="resume" type="file" required accept=".pdf"></label>
+    <label>Why this role? <textarea name="motivation" required></textarea></label>
+    <label>Country
+      <select name="country" required>
+        <option value="">Select a country</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+      </select>
+    </label>
+    <label>Need sponsorship?
+      <select name="sponsorship" required>
+        <option value="">Choose one</option>
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </label>
+    <label id="sponsorship-details" data-ashby-conditional hidden>Sponsorship details
+      <input name="sponsorshipDetails" disabled>
+    </label>
+    <div id="ashby-searchable" data-ashby-searchable data-ashby-catalog-complete="true">
+      <label for="ashby-shift-search">Preferred schedule</label>
+      <input id="ashby-shift-search" name="scheduleSearch" type="text" role="combobox"
+             autocomplete="off" aria-controls="ashby-shift-options" data-ashby-search-input>
+      <select id="ashby-schedule" name="schedule" required aria-controls="ashby-shift-options">
+        <option value="">Choose one</option>
+        <option value="morning">Morning</option>
+        <option value="evening">Evening</option>
+      </select>
+      <ul id="ashby-shift-options" role="listbox" hidden></ul>
+    </div>
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+<script>
+  const fixture = new URL(location.href).searchParams.get('fixture');
+  const form = document.querySelector('#ashby-application-form');
+  const sponsorship = form.elements.sponsorship;
+  const details = document.querySelector('#sponsorship-details');
+  const detailsInput = form.elements.sponsorshipDetails;
+  const schedule = form.elements.schedule;
+  const search = document.querySelector('#ashby-shift-search');
+  const widget = document.querySelector('#ashby-searchable');
+  const tidy = text => String(text ?? '').replace(/\s+/g, ' ').trim();
+
+  const syncConditional = () => {
+    const shown = fixture === 'hidden' ? sponsorship.value !== 'no' : sponsorship.value === 'yes';
+    details.hidden = !shown;
+    details.classList.toggle('ashby-hidden', !shown);
+    detailsInput.disabled = !shown;
+  };
+  sponsorship.addEventListener('change', syncConditional);
+  syncConditional();
+
+  schedule.addEventListener('change', () => {
+    const selected = schedule.selectedOptions[0];
+    search.value = selected && selected.value ? tidy(selected.textContent) : '';
+    if (fixture === 'stale-options') {
+      const morning = [...schedule.options].find(option => option.value === 'morning');
+      if (morning) morning.text = 'Late morning';
+    }
+  });
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    const exact = [...schedule.options].find(option => option.value && tidy(option.textContent) === tidy(search.value));
+    if (!exact) return;
+    schedule.value = exact.value;
+    schedule.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  form.elements.resume.addEventListener('change', event => {
+    if (fixture === 'upload-failure') event.target.value = '';
+    if (fixture === 'upload-replaced') {
+      const changed = new DataTransfer();
+      const name = event.target.files[0]?.name || 'synthetic-resume.pdf';
+      changed.items.add(new File(['%PDF-1.4 substituted'], name, { type: 'application/pdf' }));
+      event.target.files = changed.files;
+    }
+  });
+
+  if (fixture === 'country-null') form.elements.country.value = '';
+  if (fixture === 'country-us') form.elements.country.value = 'US';
+  if (fixture === 'stale-options' || fixture === 'incomplete-catalog') {
+    widget.setAttribute('data-ashby-catalog-complete', 'false');
+  }
+  if (fixture === 'validation') {
+    schedule.setAttribute('aria-invalid', 'true');
+    const message = document.createElement('p');
+    message.className = 'ashby-field-error';
+    message.textContent = 'This shift has closed';
+    widget.after(message);
+  }
+  if (fixture === 'save') {
+    form.insertAdjacentHTML('beforeend', '<button type="button">Save draft</button>');
+  }
+  if (fixture === 'foreign-action') form.action = '/other-board/req-101/apply';
+  if (fixture === 'unsupported') {
+    form.insertAdjacentHTML('afterbegin', '<label>Availability date <input type="date" name="start" required></label>');
+  }
+  if (fixture === 'consent') {
+    form.insertAdjacentHTML('afterbegin',
+      '<label>I authorize processing of my personal data <input required type="checkbox" name="privacy"></label>');
+  }
+  if (fixture === 'length-limit') form.elements.motivation.maxLength = 5;
+  if (fixture === 'replacement') {
+    form.elements.name.addEventListener('input', event => event.target.replaceWith(event.target.cloneNode()));
+  }
+  if (fixture === 'deny-write') {
+    form.elements.name.addEventListener('input', () =>
+      void fetch('/acme/req-101/apply?fixture=deny-write-probe', { method: 'POST' })
+        .then(() => form.elements.name.value = 'unexpected network write', () => {}));
+  }
+  if (fixture === 'worker') {
+    document.cookie = 'syntheticSession=worker';
+    localStorage.setItem('syntheticSession', 'worker');
+  }
+  if (fixture === 'transient-frame') {
+    document.cookie = 'syntheticTransient=retained';
+    localStorage.setItem('syntheticTransient', 'retained');
+    parent.postMessage('synthetic-frame-ready', 'https://brief-frame.fixture.invalid');
+  }
+  if (fixture === 'state-injection' &&
+      (document.cookie.includes('syntheticImported=') || localStorage.getItem('syntheticImported'))) {
+    form.elements.name.value = 'unexpected synthetic state import';
+  }
+</script>
+</html>

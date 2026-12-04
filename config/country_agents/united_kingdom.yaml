@@ -1,0 +1,29 @@
+# Country agent: United Kingdom (doc 09 §9.1). GB is deliberately not EU
+# (existing decision D6): separate template region handled by existing machinery.
+# The conventions.spelling: british switch drives British-English tailoring
+# (optimise, analyse, organisation) on the GB golden.
+version: 1
+country: GB
+display: United Kingdom
+resume:
+  region: EU
+  language: en
+  conventions:
+    photo: never
+    dob: never
+    marital_status: never
+    languages_section: optional
+    spelling: british
+  ats_notes: "UK CVs: British-English spelling; two pages acceptable; no photo/dob"
+jd_analysis:
+  english_ok: true
+  immigration_signals:
+    - "Skilled Worker visa"
+    - "Certificate of Sponsorship"
+    - "sponsor licence"
+    - "visa sponsorship"
+application_answers:
+  current_work_authorization: "Requires sponsorship — Skilled Worker visa"
+  relocation: "Willing to relocate"
+portal_notes:
+  - "Right-to-work questions must come from the owner's vault answer, never inferred"

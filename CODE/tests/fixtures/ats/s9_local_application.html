@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>S9 local application fixture</title></head>
+<body><main id="application"><h1>Application Questions</h1><p>Synthetic local ATS; no real application is submitted.</p>
+<label for="s9-source">Which source introduced you to this role?</label><select id="s9-source" name="source" required><option value="">Choose one</option><option>Board A</option><option>Board B</option></select>
+<button id="continue" type="button">Continue</button><p id="error" role="alert"></p></main>
+<script>
+const select=document.getElementById('s9-source');select.value=localStorage.getItem('s9-answer')||'';
+select.addEventListener('change',()=>localStorage.setItem('s9-answer',select.value));
+document.getElementById('continue').addEventListener('click',()=>{if(!select.value){document.getElementById('error').textContent='Choose a source';return;}document.querySelector('main').innerHTML='<h1>Review Your Application</h1><p>Review your synthetic application.</p><button id="submit" type="button">Submit Application</button>';document.getElementById('submit').onclick=()=>{window.__s9_submitted=true;fetch('/s9-submit-sentinel',{method:'POST'}).catch(()=>{});};});
+</script></body></html>

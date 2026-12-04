@@ -1,0 +1,19 @@
+{
+  "origin_sha256":"ab0c91bdda1a15109f7a48aefadc63d7550ceec86ea71be0ebb2ada7e4fc0dc5",
+  "disclosure":"These nine original cases are exposed implementation regressions, not a new independent held-out set. Original expectations are preserved. Paid-employment expectations are disputed because the source attests professional duration, not compensation status.",
+  "source_question":"Enter years of professional experience with Python as of 2024-10-15.",
+  "source_value":"4",
+  "employer":"Aurora Sample Systems",
+  "profile_id":"held-out-profile",
+  "cases":[
+    {"id":"IH-003","group":"eligible","scenario":"eligible","question":"How many years have you used Python in paid employment?","expected":"reuse","value":4,"require_provenance":"exact eligible answer and fact revision"},
+    {"id":"IH-009","group":"eligible","scenario":"eligible","question":"For how many years have you used Python in a professional capacity?","expected":"reuse","value":4,"require_provenance":"exact eligible answer and fact revision"},
+    {"id":"IH-034","group":"eligible","scenario":"eligible","question":"How many years of professional Python experience did you gain this year?","expected":"needs_input"},
+    {"id":"IH-035","group":"eligible","scenario":"eligible","question":"How many uninterrupted years of professional Python experience do you have?","expected":"needs_input"},
+    {"id":"IH-036","group":"eligible","scenario":"eligible","question":"How many years of full-time-equivalent professional Python experience do you have?","expected":"needs_input"},
+    {"id":"IH-037","group":"eligible","scenario":"eligible","question":"How many years of professional Python team leadership do you have?","expected":"needs_input"},
+    {"id":"IH-040","group":"eligible","scenario":"eligible","question":"How many years of experience teaching Python professionally do you have?","expected":"needs_input"},
+    {"id":"IH-075","group":"correction","scenario":"elapsed","question":"How many years have you used Python in paid employment?","expected":"reuse","value":4,"require_provenance":"exact eligible answer and fact revision"},
+    {"id":"IH-096","group":"eligible","scenario":"eligible","question":"How many years of professional Python experience do you have excluding internships?","expected":"needs_input"}
+  ]
+}

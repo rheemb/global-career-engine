@@ -1,0 +1,3 @@
+#session-meter { max-width:14rem; font-size:.75rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+[data-s6-row-session] { display:block; }
+@media(max-width:600px) { #session-meter { max-width:7rem; } }

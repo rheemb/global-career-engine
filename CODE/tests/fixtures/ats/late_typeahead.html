@@ -1,0 +1,11 @@
+<!doctype html><html data-ats="workday-fixture"><head><title>Workday Review</title></head><body>
+<h2>My Experience</h2><h4>Education</h4><input id="education-16--schoolName" value="Example University">
+<label for="education-16--fieldOfStudy">Field of Study</label><input id="education-16--fieldOfStudy" placeholder="Search">
+<div role="listbox" id="study-options" hidden><div role="option">Mechanical Engineering</div></div>
+<button type="button">Check selection</button>
+<script>
+const input=document.getElementById('education-16--fieldOfStudy'),popup=document.getElementById('study-options');let committed=false;
+input.addEventListener('input',()=>setTimeout(()=>{popup.hidden=false;},3500));
+input.addEventListener('blur',()=>{if(!committed)input.value='';});
+popup.firstElementChild.addEventListener('mousedown',e=>{e.preventDefault();committed=true;input.value='Mechanical Engineering';popup.hidden=true;});
+</script></body></html>

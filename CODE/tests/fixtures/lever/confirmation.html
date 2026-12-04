@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Synthetic result</title>
+<main>
+  <section class="application-confirmation">
+    <h1>Application submitted</h1>
+  </section>
+</main>
+<script>
+  if (new URL(location.href).searchParams.get('fixture') === 'marketing') {
+    document.querySelector('section').removeAttribute('class');
+    document.querySelector('h1').textContent = 'Thank you for visiting';
+  }
+</script>
+</html>
